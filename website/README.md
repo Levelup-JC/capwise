@@ -21,9 +21,9 @@ npm run build
 - 经典取景图标使用客户端 `assets/images/app-icon.png`。静帧和分享卡来自首页 Three.js 场景。内置形象来自 `crates/recording/src/avatar/art`。
 - Windows、Apple、Linux 标志取自 Simple Icons 11（CC0）。品牌归各自权利人所有。Three.js 的 MIT 声明包含在构建产物中。
 
-- 工作台截图来自真实安装版与公开演示工程；不发布私人录屏或账户配置。
-- NOVA 是原创虚构演示内容，不代表真实第三方产品。`scripts/demo/create-demo.py` 可重新生成可编辑工程，需要 Pillow、FFmpeg、Noto Sans CJK SC 字体以及作为输入的原生 `.cap` 模板与自有音乐。
-- 演示视频由应用自带 `cap-cli export` 导出，1080p、30 fps、24 秒。原生文字、字幕、缩放与配乐继续保存在 `.cap` 工程中。
+- `tracks`、`subs`、`trim`、`grading`、`helper` 和 `deliver` 来自 macOS 版灵录 0.3.26。使用隔离配置打开公开的 `Studio.cap`，仅截取该窗口。功能区用 CSS 取景。全图与 GitHub README 共用同一批 WebP。
+- 下载包包含首页与配乐库操作录屏、7 条人工定时的中英字幕、4 段手动缩放和独立音乐。试听操作只演示界面，背景音乐为原工程的 `creative-flow.mp3`。正文中的画面章节与工程时间一致。
+- 用安装版 `cap-cli project validate` 校验解压后的工程。用 `cap-cli export` 导出 24 秒成片，保留源画幅 1728 × 1080、30 fps。用 FFmpeg 将索引移到文件头，`result.webp` 取自第 5 秒。
 - 截图只进行局部裁切、等比缩放和 WebP 压缩，没有重绘应用控件。
 - 图标来自项目已有资源与 Lucide，许可见 `LUCIDE-LICENSE`。打赏和公众号二维码来自维护者提供的个人资料资源。
 

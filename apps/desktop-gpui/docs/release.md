@@ -164,7 +164,7 @@ DMG 用 `dmgbuild 1.6.5`，脚本第一次运行时会自动装到 `apps/desktop
 
 ### 仓库分享图
 
-README 使用 `docs/assets/assistant-workbench.png` 的真实运行截图。GitHub 仓库的 Social preview 需要另到 **Settings → General → Social preview → Upload an image** 手动上传；本次 CLI 发布不会修改这项设置。
+README 使用 `website/public/assets/helper.webp` 的真实运行截图。GitHub 仓库的 Social preview 需要另到 **Settings → General → Social preview → Upload an image** 手动上传；本次 CLI 发布不会修改这项设置。
 
 ### Intel、Linux 和 Windows 候选包
 

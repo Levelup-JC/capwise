@@ -1,21 +1,27 @@
 /**
  * [INPUT]: Three.js、首屏画布、指针和系统动效偏好。
- * [OUTPUT]: 绘制经典取景图标和声波，提供暂停及静帧回退。
+ * [OUTPUT]: 绘制灵录镜头、取景标和声波，提供暂停及静帧回退。
  * [POS]: 首屏可选增强。app.js 在正文可用后按需加载。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {
 	AdditiveBlending,
 	BufferGeometry,
+	CanvasTexture,
+	DoubleSide,
 	ExtrudeGeometry,
 	Float32BufferAttribute,
 	Group,
+	LatheGeometry,
 	Mesh,
+	MeshBasicMaterial,
 	PerspectiveCamera,
+	PlaneGeometry,
 	Points,
 	Scene,
 	ShaderMaterial,
 	Shape,
+	Vector2,
 	WebGLRenderer,
 } from "three";
 
@@ -100,10 +106,6 @@ function makeLogo() {
 		[w, -w],
 		[-w, -w],
 	];
-	layer(square(0.95), 0.45, -0.2, 0.15, 0.045, 1);
-	layer(square(0.977), 0.475, -0.08, 0.024, 0.024, 0);
-	layer(square(0.962), 0.455, -0.018, 0.09, 0.043, 1);
-	layer(square(0.957), 0.452, 0.072, 0.028, 0.045, 0);
 	const corner = [
 		[-0.655, 0.12],
 		[-0.655, 0.424],
@@ -121,6 +123,205 @@ function makeLogo() {
 		}
 	layer(square(0.126), 0.026, 0.146, 0.07, 0.016, 3);
 	return body;
+}
+
+// ==== 车削金属与光圈 ====
+const optics = `
+varying vec3 n,p,eye;
+uniform float kind,clock;
+float line(float d,float width){return exp(-abs(d)/width);}
+float band(float d,float width){return exp(-pow(abs(d)/width,2.));}
+void main(){
+ vec3 N=normalize(n), V=normalize(eye);
+ vec3 R=reflect(-V,N);
+ float a=atan(p.y,p.x), d=length(p.xy), t=clock*.45;
+ float b=a+.14*sin(t);
+ float white=band(sin(b+1.02),.34)+.48*band(sin(b-.15),.17);
+ float ruby=band(sin(b-.82),.48);
+ float grain=fract(sin(dot(floor(p.xy*1250.),vec2(23.11,78.23)))*7531.14)-.5;
+ vec3 blue=vec3(.77,.86,1.), red=vec3(1.,.028,.016);
+ vec3 c;
+ if(kind<5.){
+   float rim=pow(1.-abs(dot(N,V)),2.);
+   float soft=band(R.y-.35*R.x-.72,.18)+.48*band(R.y-.45*R.x+.55,.08);
+   float spec=soft*.68+rim*.32;
+   float thread=.5+.5*cos(d*610.);
+   float teeth=.5+.5*sin(a*172.);
+   float shine=kind==1.?1.:.18;
+   c=vec3(.042)+blue*(.06*white+shine*(.22*white+spec)+.024*thread);
+   c+=red*(.062+shine*.74)*ruby*(.5+rim+soft);
+   if(kind==2.) c*=.38+pow(teeth,4.)*1.28;
+   if(kind==3.) c=red*(.66+white*.34)+vec3(1.,.37,.18)*spec;
+   if(kind==4.) c*=.42;
+   c+=grain*.029;
+ }else{
+   vec2 uv=p.xy/.96;
+   float r=length(uv);
+   float glass=pow(r,4.);
+   float arc=fract((a+sin(r*1.85)*.65+t*.17)*1.59155);
+   float blades=(1.-smoothstep(.53,.85,r))*smoothstep(.38,.44,r);
+   c=vec3(.014,.012,.034)+blue*(.02+.053*white)*glass;
+   c+=(vec3(.12,.055,.103)*(.26+arc*.65)+blue*(line(arc,.022)*.15))*blades;
+   c+=red*(.46*line(r,.31)+.13*line(r-.44,.08)+line(r-.79,.045)*.35)*(.18+ruby);
+   for(int j=0;j<6;j++){
+     float f=float(j);
+     float l=abs(r-.91+f*.035);
+     c+=mix(red,blue,.22)*(line(l,.003)*.41+line(l,.012)*.14)*(.16+white+ruby*.62);
+   }
+   vec2 v=uv+vec2(.17*V.x,.2*V.y);
+   float h=length(v-vec2(-.02,.02));
+   float glint=band(v.x+.36,.31)*smoothstep(.1,.32,v.y);
+   c+=blue*(line(h-.72,.054)*.78+line(h-.65,.024)*.35+line(h-.68,.16)*.29)*glint;
+   c+=vec3(.21,.25,.49)*band(v.y-.5-.5*v.x,.25)*band(v.x+.44,.44);
+   c+=vec3(1.,.08,.055)*(line(h-.85,.015)+.35*line(h-.78,.075))*band(v.y+.62,.32)*smoothstep(-.3,.1,v.x);
+   c+=vec3(.52,.16,.92)*band(v.y+.36+.27*v.x,.055)*band(v.x-.42,.24);
+   c+=red*line(r,.21)*.61+vec3(1.,.21,.08)*line(uv.y,.006)*line(uv.x,.45)*.34;
+   c*=1.-.8*smoothstep(.947,1.,r);
+ }
+ gl_FragColor=vec4(c,1.);
+}`;
+
+function engraving() {
+	const plate = document.createElement("canvas");
+	plate.width = plate.height = 1536;
+	const ctx = plate.getContext("2d");
+	ctx.translate(768, 768);
+	for (let i = 0; i < 180; i++) {
+		ctx.fillStyle =
+			i % 15 === 0 ? "#ff342a" : i % 5 === 0 ? "#c0c2c6" : "#74757b";
+		ctx.fillRect(-1, -691, i % 5 === 0 ? 4 : 2, i % 5 === 0 ? 23 : 10);
+		ctx.rotate(Math.PI / 90);
+	}
+	function arc(text, center, size, step, reverse = false) {
+		ctx.save();
+		ctx.textAlign = "center";
+		ctx.font = `bold ${size}px Helvetica,Arial,sans-serif`;
+		ctx.rotate(center - ((text.length - 1) * step) / 2);
+		for (const letter of text) {
+			ctx.fillStyle = letter === "●" ? "#ff3730" : "#e3e2e6";
+			ctx.fillText(letter, 0, reverse ? 641 : -614);
+			ctx.rotate(step);
+		}
+		ctx.restore();
+	}
+	arc("CAPWISE", 0, 49, 0.076);
+	arc("SCREEN   ●   STUDIO", 0, 28, -0.05, true);
+	arc("●  REC", Math.PI / 2, 28, 0.047);
+	arc("01   /   24", -Math.PI / 2, 24, 0.038);
+	const map = new CanvasTexture(plate);
+	map.anisotropy = 4;
+	const marks = new Mesh(
+		new PlaneGeometry(2.6, 2.6),
+		new MeshBasicMaterial({ map, transparent: true, depthWrite: false }),
+	);
+	marks.position.z = 0.428;
+	return marks;
+}
+function buildLens(clock) {
+	const body = new Group();
+	const back = new Group(),
+		focus = new Group(),
+		front = new Group();
+	body.add(back, focus, front);
+	const materials = new Map();
+	function ring(group, kind, ...points) {
+		const profile = points.map(([r, z]) => new Vector2(r, z));
+		const geometry = new LatheGeometry(profile, 256).rotateX(Math.PI / 2);
+		if (!materials.has(kind))
+			materials.set(
+				kind,
+				new ShaderMaterial({
+					vertexShader,
+					fragmentShader: optics,
+					side: DoubleSide,
+					uniforms: { kind: { value: kind }, clock },
+				}),
+			);
+		group.add(new Mesh(geometry, materials.get(kind)));
+	}
+	function band(group, kind, r, z, width) {
+		ring(
+			group,
+			kind,
+			[r - 0.055, z],
+			[r - 0.007, z],
+			[r, z + 0.008],
+			[r, z + width - 0.008],
+			[r - 0.007, z + width],
+			[r - 0.055, z + width],
+		);
+	}
+	ring(
+		back,
+		4,
+		[0, -0.82],
+		[1.04, -0.82],
+		[1.06, -0.77],
+		[1.06, 0.03],
+		[0, 0.03],
+	);
+	band(back, 1, 1.12, -0.82, 0.055);
+	band(back, 2, 1.105, -0.76, 0.22);
+	band(back, 3, 1.13, -0.535, 0.025);
+	band(back, 1, 1.16, -0.5, 0.052);
+	ring(
+		focus,
+		0,
+		[1.03, -0.44],
+		[1.2, -0.44],
+		[1.21, -0.4],
+		[1.21, -0.02],
+		[0.85, 0.06],
+		[0.85, -0.44],
+		[1.03, -0.44],
+	);
+	band(focus, 1, 1.235, -0.43, 0.047);
+	band(focus, 2, 1.25, -0.38, 0.31);
+	band(focus, 1, 1.235, -0.064, 0.035);
+	ring(
+		front,
+		0,
+		[0.93, -0.02],
+		[1.22, -0.02],
+		[1.243, 0.02],
+		[1.243, 0.365],
+		[1.203, 0.42],
+		[0.956, 0.42],
+		[0.925, 0.395],
+		[0.92, -0.02],
+	);
+	band(front, 3, 1.257, 0.05, 0.052);
+	band(front, 1, 1.253, 0.11, 0.023);
+	band(front, 2, 1.25, 0.153, 0.125);
+	band(front, 1, 1.254, 0.29, 0.024);
+	ring(
+		front,
+		1,
+		[1.241, 0.34],
+		[1.25, 0.373],
+		[1.237, 0.409],
+		[1.201, 0.425],
+		[1.19, 0.42],
+	);
+	for (let i = 0; i < 4; i++)
+		band(front, 1, 0.974 - i * 0.014, 0.395 - i * 0.025, 0.02);
+	const marks = engraving();
+	front.add(marks);
+	const glass = new Group();
+	body.add(glass);
+	ring(
+		glass,
+		5,
+		...Array.from({ length: 55 }, (_, i) => {
+			const r = i / 54;
+			return [0.957 * r, 0.408 - 0.122 * r * r];
+		}),
+	);
+	const logo = makeLogo();
+	logo.scale.setScalar(0.554);
+	logo.position.z = 0.347;
+	glass.add(logo);
+	return { body, marks, focus, front, glass, back };
 }
 
 function makeWave(clock) {
@@ -148,11 +349,11 @@ function makeWave(clock) {
 			float q=f-.5;
 			float t=clock*.32;
 			float a=sin(x*2.4+q*3.+t)*.26+.12*sin(x*4.4-q*2.-t);
-			float y=a+.21*sin(x*1.55-t+f*4.)-.38+q*.54;
+			float y=a+.21*sin(x*1.55-t+f*4.)-.16+q*.54;
 			y+=.35*sin(x*.9)+pow(position.z,9.)*q*.9;
 			energy=(.58+.72*pow(1.-abs(2.*q),3.)+.5*pow(position.z,8.))*(.77+.23*sin(x*3.-t+q*2.));
 			gl_PointSize=(1.+1.25*position.z)*resolution;
-			gl_Position=projectionMatrix*modelViewMatrix*vec4(x,y,-.58+q*.45,1.);
+			gl_Position=projectionMatrix*modelViewMatrix*vec4(x,y,-1.62+q*.45,1.);
 		}`,
 		fragmentShader: `
 		varying float energy;
@@ -182,10 +383,11 @@ export function mount(canvas) {
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(37, 1, 0.1, 30);
 	camera.position.z = 5;
-	const logo = makeLogo();
+
 	const clock = { value: 0 };
 	const wave = makeWave(clock);
-	scene.add(logo, wave);
+	const { body, marks, focus, front, glass, back } = buildLens(clock);
+	scene.add(body, wave);
 	const hero = canvas.closest(".hero");
 	const button = hero.querySelector(".motion");
 	const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -197,17 +399,45 @@ export function mount(canvas) {
 		last = 0,
 		visible = false,
 		paused = false;
+	let spread = 0,
+		opened = false;
+	const toggle = hero.querySelector(".explode");
+	toggle.addEventListener("click", () => {
+		opened = !opened;
+		toggle.setAttribute("aria-pressed", String(opened));
+		toggle.querySelector("span").textContent = opened ? "合拢镜头" : "拆解镜头";
+		if (paused) button.click();
+	});
 	function draw() {
 		const t = clock.value;
+		const travel = Math.min(
+			1,
+			Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight),
+		);
 		rx += (x - rx) * 0.11;
 		ry += (y - ry) * 0.11;
-		logo.rotation.set(
-			0.255 + 0.065 * Math.cos(t * 0.8) + ry * 0.22,
-			-0.48 + 0.096 * Math.sin(t * 0.53) + rx * 0.28,
-			-0.21 + 0.045 * Math.sin(t * 0.61),
+		spread += ((opened ? 1 : 0) - spread) * 0.102;
+		body.rotation.set(
+			0.23 + 0.043 * Math.cos(t * 0.8) + ry * 0.38,
+			-0.55 +
+				0.088 * Math.sin(t * 0.53) +
+				rx * 0.33 -
+				spread * 0.53 +
+				travel * 0.38,
+			0,
 			"YXZ",
 		);
-		logo.position.y = 0.08 + 0.05 * Math.sin(t * 0.95);
+		body.position.set(
+			0.065,
+			0.035 + 0.033 * Math.sin(t * 0.95),
+			-0.32 - spread * 0.53,
+		);
+		marks.rotation.z = 0.1 * Math.sin(t * 0.65) - spread * 0.43 + travel * 0.75;
+		focus.rotation.z = -0.11 * t + spread + travel * 1.6;
+		front.position.z = spread * 0.65;
+		glass.position.z = spread * 1.51;
+		back.position.z = -spread * 0.87;
+		focus.position.z = -spread * 0.18;
 		renderer.render(scene, camera);
 	}
 	function animate(now) {
@@ -221,7 +451,7 @@ export function mount(canvas) {
 		cancelAnimationFrame(frame);
 		const enabled = !motion.matches && !context.isContextLost();
 		canvas.hidden = !enabled;
-		button.hidden = !enabled;
+		toggle.hidden = button.hidden = !enabled;
 		if (enabled && visible && !paused && !document.hidden)
 			frame = requestAnimationFrame(animate);
 	}
