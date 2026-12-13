@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 首页 DOM、媒体查询和可选的 3D 模块。
- * [OUTPUT]: 提供导航、演示、截图、复制和弹窗交互。
+ * [OUTPUT]: 连接导航、章节跳转、实机图放大、页尾波形与安装提示。
  * [POS]: 官网交互入口。静态下载不依赖此文件。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -43,46 +43,53 @@ document.addEventListener("keydown", (e) => {
 });
 const demo = document.querySelector("#demo");
 const video = demo.querySelector("video");
-document.querySelector("#watch").addEventListener("click", (e) => {
-	if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-	e.preventDefault();
+function playDemo(at = 0) {
 	demo.showModal();
+	video.currentTime = at;
 	window.umami?.track("watch-demo");
 	video.play().catch(() => {
 		video.controls = true;
 	});
+}
+for (const link of document.querySelectorAll("#watch,[data-seek]")) {
+	link.addEventListener("click", (event) => {
+		if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+		event.preventDefault();
+		playDemo(Number(link.dataset.seek ?? 0));
+	});
+}
+demo.addEventListener("close", () => {
+	if (!demo.open) video.pause();
 });
-demo.addEventListener("close", () => video.pause());
 
 const tours = {
 	editor: {
-		image: "workbench.webp",
+		image: "tracks.webp",
 		title: "多轨时间线",
-		description: "在同一条时间线上对齐画面、配音、音乐和字幕。",
+		description: "拖动音轨，让音乐、字幕和画面对齐。",
 		alt: "灵录编辑器与多轨时间线",
 	},
 	captions: {
-		image: "captions.webp",
-		title: "字幕不只是生成，还要改得顺、看得清。",
+		image: "subs.webp",
+		title: "双语字幕",
 		description: "内容、翻译、样式各有入口，校对文字与调整外观互不打扰。",
 		alt: "灵录字幕内容与双语视频预览的真实界面",
 	},
-	assets: {
-		image: "assets.webp",
-		title: "素材放进一个库，下次创作接着用。",
-		description:
-			"项目素材、共享素材与在线搜索分开管理，图片、音乐、视频各有位置。",
-		alt: "灵录素材库与缩略图网格的真实界面",
+	export: {
+		image: "deliver.webp",
+		title: "导出设置",
+		description: "预览画面，选择格式、分辨率、帧率和画质。",
+		alt: "灵录导出设置与视频预览",
 	},
 	demo: {
-		image: "demo-frame.webp",
-		title: "好看的工程，打开就能继续编辑。",
-		description:
-			"原生导出的演示画面。下载工程，亲手试试文字、双语字幕、缩放和配乐。",
-		alt: "灵感成片演示工程的真实导出画面，不是应用界面截图",
+		image: "result.webp",
+		title: "给教程配乐",
+		description: "灵录导出的第 5 秒。下载工程，试试调整双语字幕、缩放和配乐。",
+		alt: "灵录导出的演示片段，镜头拆解特写",
 	},
 };
 
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const tabs = [...document.querySelectorAll("[data-tour]")];
 const image = document.querySelector("#tour-image");
 const title = document.querySelector("#tour-title");
@@ -102,15 +109,27 @@ function selectTour(tab, update = true) {
 		url.searchParams.set("view", tab.dataset.tour);
 		history.replaceState(null, "", url);
 	}
+	if (update && !reduced.matches)
+		panel.animate(
+			[
+				{ opacity: 0.7, transform: "translateY(6px)" },
+				{ opacity: 1, transform: "none" },
+			],
+			{ duration: 320, easing: "ease-out" },
+		);
 	image.src = `/assets/${tour.image}`;
 	image.alt = tour.alt;
 	title.textContent = tour.title;
+	document.querySelector("#enlarge-label").textContent =
+		tab.dataset.tour === "demo" ? "播放成片 " : "放大查看 ";
 	description.textContent = tour.description;
 	panel.setAttribute("aria-labelledby", tab.id);
 }
 
 const initial = new URLSearchParams(location.search).get("view");
-const active = tabs.find((tab) => tab.dataset.tour === initial);
+const active = tabs.find(
+	(tab) => tab.dataset.tour === (initial === "assets" ? "export" : initial),
+);
 if (active) selectTour(active, false);
 
 for (const [index, tab] of tabs.entries()) {
@@ -155,12 +174,45 @@ for (const button of document.querySelectorAll("[data-modal]")) {
 	});
 }
 
+// ==== 实机图逐点放大 ====
+const viewer = document.querySelector("#image-dialog");
+const large = document.querySelector("#large-screenshot");
+const zoom = document.querySelector("#zoom");
+const area = viewer.querySelector(".zoom-area");
+function magnify(enabled, x = 0.5, y = 0.5) {
+	viewer.classList.toggle("magnified", enabled);
+	zoom.setAttribute("aria-pressed", String(enabled));
+	zoom.textContent = enabled ? "适合窗口 －" : "查看细节 ＋";
+	area.scrollLeft = area.scrollWidth * x - area.clientWidth / 2;
+	area.scrollTop = area.scrollHeight * y - area.clientHeight / 2;
+}
+function inspect(source) {
+	large.src = source.src;
+	large.alt = source.alt;
+	viewer.showModal();
+	magnify(false);
+}
+large.addEventListener("click", (e) =>
+	magnify(
+		!viewer.classList.contains("magnified"),
+		e.offsetX / large.width,
+		e.offsetY / large.height,
+	),
+);
+zoom.addEventListener("click", () =>
+	magnify(!viewer.classList.contains("magnified")),
+);
 document.querySelector("#enlarge-screenshot").addEventListener("click", () => {
-	const large = document.querySelector("#large-screenshot");
-	large.src = image.src;
-	large.alt = image.alt;
-	document.querySelector("#image-dialog").showModal();
+	if (panel.getAttribute("aria-labelledby") === "tour-tab-demo") playDemo();
+	else inspect(image);
 });
+for (const link of document.querySelectorAll(".story-media")) {
+	link.addEventListener("click", (e) => {
+		if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+		e.preventDefault();
+		inspect(link.querySelector("img"));
+	});
+}
 for (const dialog of document.querySelectorAll("dialog")) {
 	dialog
 		.querySelector("[data-close-dialog]")
@@ -218,6 +270,33 @@ if (
 	);
 	observer.observe(presetCard);
 }
+
+// ==== 页尾的波形与播放头 ====
+const outro = document.querySelector(".outro");
+const signals = outro.querySelector(".signals");
+const path = signals.firstElementChild;
+for (let i = 1; i <= 34; i++) {
+	const echo = path.cloneNode();
+	echo.setAttribute(
+		"transform",
+		`translate(${-2 * i} ${i * 1.1}) skewX(${i * 0.95})`,
+	);
+	echo.setAttribute("opacity", String(0.72 - i * 0.019));
+	signals.append(echo);
+}
+const head = outro.querySelector(".playhead");
+function setHead(fraction) {
+	head.setAttribute(
+		"transform",
+		`translate(${Math.round(1170 * fraction) + 15} 0)`,
+	);
+}
+setHead(0.74);
+outro.addEventListener("pointermove", (event) => {
+	if (reduced.matches) return;
+	const box = outro.getBoundingClientRect();
+	setHead(Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)));
+});
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
 	navigator.serviceWorker.register("/sw.js").catch(() => {});

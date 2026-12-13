@@ -74,9 +74,7 @@ h3 {
 	left: 0;
 	color: var(--soft);
 }
-p.fine-print,
-.cut-note,
-.flow-note {
+p.fine-print {
 	font-size: 14px;
 	color: var(--soft);
 }
@@ -90,10 +88,7 @@ p.fine-print,
 	text-decoration-color: #666;
 }
 .preset-card,
-.story-media,
-.portraits,
-.cut-demo,
-.assistant-flow {
+.portraits {
 	background: linear-gradient(135deg, #1b1c1f, var(--panel));
 	border-radius: 22px;
 	border: 1px solid #323336;
@@ -104,10 +99,6 @@ p.fine-print,
 .preset-steps li,
 .preset-foot,
 .rec-chip,
-.cut-toolbar,
-.cut-mode,
-.flow-request,
-.assistant-flow li,
 .footer-top,
 .footer-bottom,
 .social-actions,
@@ -117,13 +108,11 @@ p.fine-print,
 	gap: 14px;
 }
 .preset-head,
-.cut-toolbar,
 .footer-top,
 .footer-bottom {
 	justify-content: space-between;
 }
-.preset-head,
-.cut-toolbar {
+.preset-head {
 	padding-bottom: 18px;
 	border-bottom: 1px solid var(--line);
 	font-weight: 600;
@@ -137,13 +126,7 @@ p.fine-print,
 	border-radius: 3px;
 	background: var(--red);
 }
-.preset-name,
-.cut-summary,
-.flow-label,
-.flow-note,
-.cut-note,
-.cut-lines time,
-.is-pause span {
+.preset-name {
 	font-size: 13px;
 	color: var(--soft);
 	font-weight: 400;
@@ -159,14 +142,12 @@ p.fine-print,
 	font-weight: 600;
 	font-style: normal;
 }
-.preset-steps span,
-.assistant-flow li p {
+.preset-steps span {
 	display: block;
 	font-size: 13px;
 	color: var(--soft);
 }
-.preset-steps strong,
-.assistant-flow strong {
+.preset-steps strong {
 	font-size: 15px;
 }
 .preset-foot {
@@ -201,43 +182,6 @@ p.fine-print,
 .portraits img:last-child {
 	left: 57%;
 }
-.story-media {
-	display: grid;
-	place-items: center;
-	background: linear-gradient(130deg, #333638, #18191b);
-}
-.story-media img {
-	width: auto;
-	object-fit: contain;
-	border-radius: 12px;
-	max-height: 410px;
-	box-shadow: 0 20px 40px #0004;
-}
-.cut-lines {
-	display: grid;
-	gap: 12px;
-	padding-block: 23px;
-	font-size: 15px;
-}
-.cut-lines li {
-	display: flex;
-	align-items: baseline;
-	gap: 20px;
-}
-.cut-lines time {
-	font:
-		13px ui-monospace,
-		monospace;
-}
-.is-cut p {
-	text-decoration: line-through;
-	color: #ff8986;
-}
-.is-pause span {
-	border: 1px dashed #666;
-	padding: 3px 10px;
-	border-radius: 6px;
-}
 .prompt-examples {
 	margin-top: 24px;
 	font-size: 15px;
@@ -245,30 +189,6 @@ p.fine-print,
 .prompt-examples span {
 	display: block;
 	margin-bottom: 6px;
-}
-.flow-request {
-	font-size: 26px;
-	line-height: 1.35;
-	font-weight: 600;
-	margin: 20px 0;
-}
-.flow-request svg {
-	width: 32px;
-	height: 32px;
-	color: #ff6868;
-}
-.assistant-flow li {
-	padding-block: 12px;
-	border-top: 1px solid var(--line);
-}
-.assistant-flow li span {
-	font:
-		14px ui-monospace,
-		monospace;
-	color: var(--soft);
-}
-.flow-note {
-	margin-top: 14px;
 }
 .capability-grid {
 	display: grid;
@@ -467,18 +387,6 @@ details[open] summary::after {
 	.capability-grid p {
 		grid-column: 2;
 		margin: 0;
-	}
-	.cut-toolbar,
-	.cut-mode {
-		gap: 7px;
-		font-size: 14px;
-		flex-wrap: wrap;
-	}
-	.cut-lines li {
-		gap: 12px;
-	}
-	.cut-lines {
-		font-size: 14px;
 	}
 	.preset-steps li {
 		gap: 10px;

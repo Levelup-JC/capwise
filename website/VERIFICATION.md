@@ -43,3 +43,10 @@ Verified on 2026-11-08, macOS / Apple Silicon.
 - 演示链接使用显式事件上报。自动事件脚本会接管链接跳转。在真实脚本响应后检查弹窗仍打开，按 Escape 关闭，播放停止。
 - Umami 站点 `b16b78e3-7c93-49df-8495-078eba543e57`。API 读回 `https://capwise.qiaomu.ai/?qa=capwise-3d-1797187999578` 的页面访问，时间 `2026-12-13T18:53:22.332Z`。
 - 完整读取 Windows 和 Linux 的 `v0.3.27-platform-preview.1`、Intel Mac 的 `v0.3.26-platform-preview.1` 和 Apple Silicon 的 `v0.3.26`。四个安装包的 SHA-256 均匹配 GitHub Release 附件摘要。未安装或重新发布客户端。
+
+## 2026-12-13 · 分层镜头与实机图
+
+- 使用隔离配置在 macOS 上运行灵录 0.3.26。解压公开工程，再采集音频、字幕、文字剪辑、画面、助手与导出窗口。移除主页和 README 旧工程的十份截图与封面文件。
+- `cap-cli project validate` 确认工程有效，时长 24 秒。录屏来自 Chrome 中实际运行的首页和公开配乐库。字幕、译文和字级时间由演示工程提供。没有采集语音。
+- `cap-cli export` 导出视频。FFprobe 确认 1728 × 1080、30 fps、H.264、AAC、24 秒。检查镜头拆解、搜索、试听和结尾画面。
+- 本地 Chrome 检查 320 至 2560 像素的 13 种视口。覆盖指针、暂停、拆解、静帧回退、四个图库标签、四张功能图的二次放大和三个章节。分段播放测试按请求的字节范围返回 HTTP 206。

@@ -2,7 +2,7 @@
 
 # 灵录 Capwise
 
-**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
+**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=studio-1213) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
 
 录屏或导入视频，跟着画面配音，生成双语字幕，再像改文档一样剪掉说错的句子。灵录把这些步骤放在同一个本地工程里，适合做产品演示、软件教程和课程讲解。基础录制、编辑与导出免费，无需注册。
 
@@ -17,9 +17,9 @@
 
 预览版的功能和稳定性因平台而异。Windows 安装程序可能未签名。请核对对应发布页的附件名称与 SHA-256，保留系统安全检查。更多版本见 [Releases](https://github.com/joeseesun/capwise/releases)。
 
-![灵录编辑器，展示演示工程、双语字幕、文字图层与多轨时间线](docs/assets/workbench.webp)
+![灵录编辑器，展示演示工程、双语字幕、配乐与多轨时间线](website/public/assets/tracks.webp)
 
-上图是 macOS 版的实际界面。NOVA 是虚构的演示项目。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip)，可以直接试剪。
+本文截图取自 macOS 版灵录，其他系统的界面和可用功能有差异。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213)，可以直接试剪。
 
 ## 录完之后，少折腾几步
 
@@ -68,29 +68,33 @@ AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内
 
 在摄像头工具栏选择虚拟形象，脸部追踪在本机运行。打开「设置 → 虚拟形象」切换内置角色、导入立绘或头像包，也可以通过内置 CLI 的 `cap avatar` 命令组查看规格、导入和切换形象。具体支持情况取决于平台和版本。
 
-## 先打开一份好看的工程
+## 跟着真实录屏试剪
 
-[下载「灵感成片」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4)
+[下载「给教程配乐」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=studio-1213)
 
-解压后在灵录中打开 `.cap` 文件：米白与墨绿配色、三个章节、8 个可编辑文字图层、6 条双语字幕、手动缩放，以及带淡入淡出的轻配乐。无需配置 AI 或开始录制，就能试试修改标题、翻译样式和时间线。
+解压后在灵录里打开 `Studio.cap`。这段录屏从拆解首页镜头开始，接着进入配乐库，搜索并试听钢琴曲。时间线上有 7 条手写双语字幕、4 段手动缩放和一条带淡入淡出的配乐。无需配置模型就能修改译文、移动缩放区间并导出。
 
 ## 看看实际工作区
 
 ### 字幕与文字剪辑
 
-![字幕内容与双语预览](docs/assets/captions.webp)
+![字幕内容与双语预览](website/public/assets/subs.webp)
 
 「内容 / 翻译 / 样式」分开操作。原文与译文字体、颜色、描边和阴影独立设置；翻译可选择常见语言，也支持自定义。审阅后导出视频或单独导出 SRT / VTT。
+
+![在按文字剪辑面板中选中原文](website/public/assets/trim.webp)
 
 普通字幕删除只修改文字；明确进入「按文字剪辑视频」，才会剪掉对应的音视频。两种操作的结果不同，应用前请检查范围。
 
 ### AI 助手
 
+![灵录 AI 助手与快捷任务](website/public/assets/helper.webp)
+
 在声音标签右侧打开助手，选择模型、发送快捷任务或输入自己的要求。字幕与编辑方案可以审阅、应用和撤销。**制作封面会直接调用所配置的图片服务并应用结果**，对话内可预览、继续编辑、换一张或撤销；生成可能收费。
 
-### 素材、文字与提词器
+### 画面、素材与提词器
 
-![项目素材、共享素材库与在线素材的真实界面](docs/assets/assets.webp)
+![画面面板中的颜色、边距与圆角](website/public/assets/grading.webp)
 
 素材集中管理，常用内容跨项目复用。文字支持标题、字幕条、标签、高亮等样式，以及独立入场、持续和退场动效。提词器支持写稿和读稿，录制时不用来回找稿子。
 
@@ -106,7 +110,7 @@ AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内
 - 「隐藏字幕中的口头禅。」
 - 「把字幕翻译成法语，并显示双语。」
 - 「把第一条背景音乐调低 6 dB。」
-- 「做一个浅绿色的产品演示封面，时长 1 秒。」
+- 「做一个深红色的产品演示封面，时长 1 秒。」
 
 助手会先展示方案。对话中的模型选择只影响当前助手会话；你可以搜索模型，也可以进入模型设置管理服务。输入框支持 **⌘ Enter 发送**，运行中可以停止。
 
@@ -131,7 +135,7 @@ ACP 使用本机已有的登录状态。不同适配器的安装、登录和模�
 
 ## 数据与费用
 
-- 项目和媒体保存在本机，基础编辑不依赖 Cap 云服务。
+- 项目和媒体保存在本机，基础编辑无需云端账号。
 - macOS 上的 API Key 保存在登录钥匙串；更新应用不会主动清空密钥。
 - 使用云端字幕识别时，音频会发送给所选识别服务。
 - 字幕校对、翻译和助手请求会发送相关字幕文字与编辑上下文给你选择的模型。助手不会把整个录屏上传给文本模型。
@@ -188,7 +192,7 @@ cargo build --bin cap-gpui
 
 ## English
 
-**Capwise (灵录)** is a free, open-source screen recorder and video editor for Windows, macOS and Linux, based on Cap. Record a tutorial, edit by transcript, add bilingual captions and narration, and export a finished video from one local project.
+**Capwise (灵录)** is a free, open-source screen recorder and video editor for Windows, macOS and Linux. Record a tutorial, edit by transcript, add bilingual captions and narration, and export a finished video from one local project.
 
 ### Install
 
@@ -198,9 +202,9 @@ cargo build --bin cap-gpui
 - **macOS** · Choose the stable Apple Silicon release (macOS 13.3+) or the Intel preview. Open the DMG and drag Capwise to Applications. On Apple Silicon you can also use `brew install --cask joeseesun/tap/capwise`.
 - **Linux x64** · Open the preview .deb in your Debian or Ubuntu package installer.
 
-Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip) without configuring an AI provider.
+Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213) without configuring an AI provider. The screenshots above show the macOS editor. The project includes a screen recording of the music library, seven bilingual captions, four zooms and a music track.
 
-Core recording and editing do not require a Cap Cloud account. Optional AI features use your own model providers or installed ACP agents. Configure speech recognition, text generation, and image generation separately in Settings → AI Models.
+Core recording and editing do not require a cloud account. Optional AI features use your own model providers or installed ACP agents. Configure speech recognition, text generation, and image generation separately in Settings → AI Models.
 
 ### Highlights
 

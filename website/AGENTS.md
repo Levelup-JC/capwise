@@ -5,9 +5,10 @@
 - `index.html` 提供静态产品介绍、演示和下载。配乐库独立部署到 `/music/`。
 - `site.config.json` 保存 Umami ID 与各平台的预览标签。
 - `scripts/build.mjs` 根据平台配置生成下载入口、结构化数据和 Agent 清单。构建时计算 CSP 与资源版本。
-- `viewfinder.js` 用 Three.js 绘制经典取景和声波。浏览器按需加载。
-- `public/app.js` 连接导航、图库、视频和弹窗。动效失败时保留静帧。
+- `viewfinder.js` 用 Three.js 绘制分层镜头、录制标和声波。浏览器按需加载。
+- `public/app.js` 连接导航、实机图、章节跳转、弹窗和 SVG 播放头。动效失败时保留静帧。
 - `public/styles.css` 定义基础样式、首屏和图库。`public/features.css` 定义功能、下载和页脚。
+- `public/optics.css` 定义镜头控件、滚动入场、局部取景和波形。
 - `public/assets/` 提供应用图标、静帧、截图、内置形象和分享卡。
 - `public/downloads/` 存放演示工程与成片。`public/fonts/` 存放本地字体。
 - `public/sw.js` 缓存图片和离线页。`public/site.webmanifest` 引用带版本的应用图标。
