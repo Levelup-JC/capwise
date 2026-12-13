@@ -651,6 +651,8 @@ pub fn install_url_scheme_handler() {
 }
 
 pub fn set_dock_icon(_png: &[u8]) {}
+pub fn set_custom_dock_icon(_png: &[u8]) {}
+pub fn reset_bundle_dock_icon() {}
 
 pub fn save_file_panel(suggested: &str, extensions: &[&str]) -> Option<PathBuf> {
     let mut dialog = rfd::FileDialog::new().set_file_name(suggested);
