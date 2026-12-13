@@ -4360,3 +4360,41 @@ export_bilibili = "B 站 16:10"
 export_xiaohongshu = "小红书 3:4"
 export_wechat_feed = "视频号 6:7"
 export_wechat_square = "主页 1:1"
+
+[settings.general.app_icon]
+about_egg_unlocked = "已触发隐藏彩蛋：全部应用图标已解锁。"
+banner_apply = "立即换上"
+banner_dismiss = "稍后"
+banner_unlocked_title = "已解锁新图标：{name}"
+description = "自定义程序坞与菜单栏图标。完成创作里程碑、分享推荐卡或触发隐藏彩蛋即可解锁。"
+lens_rule_exports = "导出作品 {done}/{total}"
+lens_rule_features = "体验 AI 能力 {done}/{total}"
+lens_rule_minutes = "累计录制 {done}/{total} 分钟"
+owl_rule_exports = "导出 {done}/{total} 个作品"
+owl_rule_night = "或在深夜 23:00–05:00 遇见它"
+owl_share_action = "生成推荐卡并解锁"
+owl_share_copied = "推荐卡已复制到剪贴板 · 已解锁灵眸猫头鹰"
+owl_share_copied_again = "推荐卡已复制到剪贴板"
+reason_director = "已完成全部三项导演创作里程碑"
+reason_easter_egg = "发现隐藏彩蛋，全部图标已解锁"
+reason_exports = "已达成作品导出里程碑"
+reason_night_owl = "夜猫子创作者成就达成"
+reason_share_card = "感谢生成并分享灵录推荐卡"
+share_card_exports = "已导出"
+share_card_minutes = "已录制"
+status_active = "使用中"
+status_locked = "未解锁"
+status_unlocked = "已解锁"
+title = "应用图标"
+
+[settings.general.app_icon.classic]
+subtitle = "默认主标"
+title = "经典取景"
+
+[settings.general.app_icon.lens]
+subtitle = "导演勋章"
+title = "深空镜头"
+
+[settings.general.app_icon.owl]
+subtitle = "夜猫子陪伴"
+title = "灵眸猫头鹰"

@@ -4144,3 +4144,41 @@ intro_hint = "वीडियो की शुरुआत डिज़ाइन
 outro_hint = "आखिरी क्लिप के बाद अंत जोड़ें।"
 preview_card = "कैनवास पर दिखाएँ"
 elements = "तत्व"
+
+[settings.general.app_icon]
+about_egg_unlocked = "हिडन ईस्टर एग अनलॉक हो गया: सभी ऐप आइकन उपलब्ध हैं।"
+banner_apply = "अभी बदलें"
+banner_dismiss = "बाद में"
+banner_unlocked_title = "नया ऐप आइकन अनलॉक हुआ: {name}"
+description = "अपने डॉक और मेनू बार आइकन को बदलें। क्रिएटर माइलस्टोन पूरे कर छिपे आइकन अनलॉक करें।"
+lens_rule_exports = "एक्सपोर्ट {done}/{total}"
+lens_rule_features = "AI टूल {done}/{total}"
+lens_rule_minutes = "रिकॉर्डिंग {done}/{total} मि."
+owl_rule_exports = "{done}/{total} प्रोजेक्ट एक्सपोर्ट करें"
+owl_rule_night = "या रात 23:00–05:00 के बीच मिलें"
+owl_share_action = "शेयर कार्ड कॉपी करें और अनलॉक करें"
+owl_share_copied = "कार्ड कॉपी हो गया · वाइज़ आउल अनलॉक"
+owl_share_copied_again = "शेयर कार्ड क्लिपबोर्ड पर कॉपी हो गया"
+reason_director = "तीनों डायरेक्टर माइलस्टोन पूरे हुए"
+reason_easter_egg = "हिडन ईस्टर एग मिला"
+reason_exports = "एक्सपोर्ट माइलस्टोन पूरा हुआ"
+reason_night_owl = "नाइट आउल अचीवमेंट अनलॉक हुआ"
+reason_share_card = "Capwise कार्ड शेयर करने के लिए धन्यवाद"
+share_card_exports = "एक्सपोर्ट"
+share_card_minutes = "रिकॉर्डिंग"
+status_active = "सक्रिय"
+status_locked = "लॉक"
+status_unlocked = "अनलॉक"
+title = "ऐप आइकन"
+
+[settings.general.app_icon.classic]
+subtitle = "मुख्य लोगो"
+title = "क्लासिक फ्रेम"
+
+[settings.general.app_icon.lens]
+subtitle = "डायरेक्टर्स कट"
+title = "ओब्सीडियन लेंस"
+
+[settings.general.app_icon.owl]
+subtitle = "नाइट आउल साथी"
+title = "वाइज़ आउल"

@@ -2127,6 +2127,10 @@ impl RecordingSession {
     }
 
     fn finish(&mut self, cx: &mut Context<Self>) {
+        let recorded_secs = self.elapsed().as_secs();
+        if recorded_secs >= 3 && !self.pipeline_failed {
+            crate::app_icon::record_recording_finished(recorded_secs, cx);
+        }
         self.abort_start_cue();
         self.discard_primed(cx);
         self.primed_ready = None;

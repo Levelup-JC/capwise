@@ -2022,6 +2022,7 @@ impl ScreenshotEditorWindow {
                                 .and_then(|image| crate::platform::write_clipboard_image(image, cx))
                             {
                                 Ok(()) => {
+                                    crate::app_icon::record_export(cx);
                                     this.toast_success(
                                         tr::screenshot_editor::toast::copied(),
                                         window,
@@ -2054,6 +2055,7 @@ impl ScreenshotEditorWindow {
                             match written {
                                 Ok(()) => {
                                     this.update_in(cx, |this, window, cx| {
+                                        crate::app_icon::record_export(cx);
                                         this.toast_success(
                                             tr::screenshot_editor::toast::saved(),
                                             window,

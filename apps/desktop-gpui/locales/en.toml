@@ -4362,3 +4362,41 @@ export_bilibili = "Bilibili 16:10"
 export_xiaohongshu = "Xiaohongshu 3:4"
 export_wechat_feed = "WeChat 6:7"
 export_wechat_square = "Square 1:1"
+
+[settings.general.app_icon]
+about_egg_unlocked = "Hidden Easter egg unlocked: all app icons are now available."
+banner_apply = "Switch now"
+banner_dismiss = "Later"
+banner_unlocked_title = "New app icon unlocked: {name}"
+description = "Customize your dock and menu bar icon. Complete creator milestones or uncover Easter eggs to unlock hidden icons."
+lens_rule_exports = "Exports {done}/{total}"
+lens_rule_features = "AI tools {done}/{total}"
+lens_rule_minutes = "Recorded {done}/{total} min"
+owl_rule_exports = "Export {done}/{total} projects"
+owl_rule_night = "Or meet it late at night (23:00–05:00)"
+owl_share_action = "Copy share card & unlock"
+owl_share_copied = "Creator card copied to clipboard · Wise Owl unlocked"
+owl_share_copied_again = "Creator card copied to clipboard"
+reason_director = "All three Director's Cut milestones completed"
+reason_easter_egg = "Hidden Easter egg discovered — all icons unlocked"
+reason_exports = "Export milestone reached"
+reason_night_owl = "Night Owl creator achievement unlocked"
+reason_share_card = "Thanks for sharing your Capwise creator card"
+share_card_exports = "Exports"
+share_card_minutes = "Recorded"
+status_active = "Active"
+status_locked = "Locked"
+status_unlocked = "Unlocked"
+title = "App Icon"
+
+[settings.general.app_icon.classic]
+subtitle = "Default mark"
+title = "Classic Frame"
+
+[settings.general.app_icon.lens]
+subtitle = "Director's Cut"
+title = "Obsidian Lens"
+
+[settings.general.app_icon.owl]
+subtitle = "Night Owl companion"
+title = "Wise Owl"

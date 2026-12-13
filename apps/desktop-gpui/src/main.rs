@@ -8,6 +8,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod ai_store;
+mod app_icon;
 mod app_sounds;
 mod app_windows;
 mod asr_cloud;
@@ -469,13 +470,7 @@ fn main() {
         perf_marks::mark("app_launched");
         gpui_tokio::init_from_handle(cx, runtime_handle);
         gpui_tokio::Tokio::spawn(cx, cap_utils::operation_diagnostics::run_checkpoints()).detach();
-        // Only an unbundled dev binary needs this: inside Capwise.app the
-        // system draws the bundle's own Icon Composer icon.
-        let bundled = std::env::current_exe()
-            .is_ok_and(|exe| exe.to_string_lossy().contains(".app/Contents/MacOS/"));
-        if !bundled {
-            platform::set_dock_icon(include_bytes!("../assets/dock-icon.png"));
-        }
+        crate::app_icon::init(cx);
 
         if let Err(error) = Assets.load_fonts(cx) {
             tracing::error!("failed to load embedded fonts: {error:#}");

@@ -4144,3 +4144,41 @@ intro_hint = "Diseña el inicio del vídeo. También puedes exportarlo como PNG.
 outro_hint = "Añade un cierre después del último clip."
 preview_card = "Mostrar en el lienzo"
 elements = "Elementos"
+
+[settings.general.app_icon]
+about_egg_unlocked = "Huevo de pascua desbloqueado: todos los iconos están disponibles."
+banner_apply = "Usar ahora"
+banner_dismiss = "Luego"
+banner_unlocked_title = "Nuevo icono desbloqueado: {name}"
+description = "Personaliza el icono del Dock y la barra de menús completando hitos de creación."
+lens_rule_exports = "Exportaciones {done}/{total}"
+lens_rule_features = "Funciones IA {done}/{total}"
+lens_rule_minutes = "Grabado {done}/{total} min"
+owl_rule_exports = "Exporta {done}/{total} proyectos"
+owl_rule_night = "O encuéntralo de noche (23:00–05:00)"
+owl_share_action = "Copiar tarjeta y desbloquear"
+owl_share_copied = "Tarjeta copiada · Búho Sabio desbloqueado"
+owl_share_copied_again = "Tarjeta copiada al portapapeles"
+reason_director = "Completaste los tres hitos de director"
+reason_easter_egg = "Huevo de pascua descubierto"
+reason_exports = "Hito de exportación alcanzado"
+reason_night_owl = "Logro noctámbulo desbloqueado"
+reason_share_card = "Gracias por compartir tu tarjeta Capwise"
+share_card_exports = "Exportaciones"
+share_card_minutes = "Grabado"
+status_active = "Activo"
+status_locked = "Bloqueado"
+status_unlocked = "Desbloqueado"
+title = "Icono de la app"
+
+[settings.general.app_icon.classic]
+subtitle = "Marca principal"
+title = "Marco Clásico"
+
+[settings.general.app_icon.lens]
+subtitle = "Edición Director"
+title = "Lente Obsidiana"
+
+[settings.general.app_icon.owl]
+subtitle = "Compañero nocturno"
+title = "Búho Sabio"

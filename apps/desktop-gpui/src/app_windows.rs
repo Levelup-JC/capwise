@@ -1844,6 +1844,7 @@ pub(crate) fn resize_teleprompter(
 /// `utils/teleprompter.ts`, which reuses a live window with
 /// `unminimize()`/`show()`/`setFocus()` and otherwise builds a new one.
 pub fn open_teleprompter(cx: &mut App) {
+    crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Teleprompter, cx);
     #[cfg(target_os = "linux")]
     if defer_window_until_capture_safe(cx) {
         return;

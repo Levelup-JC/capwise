@@ -34,6 +34,7 @@ impl EditorWindow {
         let Some(selected) = panel.selected.clone() else {
             return;
         };
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Voiceover, cx);
         let ticket = panel.ticket.clone();
         if !self.voiceover_matches(&ticket) {
             return;

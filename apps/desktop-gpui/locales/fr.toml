@@ -4144,3 +4144,41 @@ intro_hint = "Créez l’ouverture de la vidéo. Vous pouvez aussi l’exporter 
 outro_hint = "Ajoutez un écran de fin après le dernier clip."
 preview_card = "Afficher dans le canevas"
 elements = "Éléments"
+
+[settings.general.app_icon]
+about_egg_unlocked = "Easter egg débloqué : toutes les icônes sont désormais disponibles."
+banner_apply = "Appliquer"
+banner_dismiss = "Plus tard"
+banner_unlocked_title = "Nouvelle icône débloquée : {name}"
+description = "Personnalisez votre icône du Dock et de la barre des menus en franchissant des étapes de création."
+lens_rule_exports = "Exports {done}/{total}"
+lens_rule_features = "Outils IA {done}/{total}"
+lens_rule_minutes = "Enregistré {done}/{total} min"
+owl_rule_exports = "Exporter {done}/{total} projets"
+owl_rule_night = "Ou la croiser la nuit (23:00–05:00)"
+owl_share_action = "Copier la carte et débloquer"
+owl_share_copied = "Carte copiée · Hibou Sage débloqué"
+owl_share_copied_again = "Carte copiée dans le presse-papiers"
+reason_director = "Les trois étapes de réalisateur sont terminées"
+reason_easter_egg = "Easter egg découvert"
+reason_exports = "Étape d'export atteinte"
+reason_night_owl = "Succès Oiseau de nuit débloqué"
+reason_share_card = "Merci d'avoir partagé votre carte Capwise"
+share_card_exports = "Exports"
+share_card_minutes = "Enregistré"
+status_active = "Active"
+status_locked = "Verrouillée"
+status_unlocked = "Débloquée"
+title = "Icône de l'application"
+
+[settings.general.app_icon.classic]
+subtitle = "Logo principal"
+title = "Cadre Classique"
+
+[settings.general.app_icon.lens]
+subtitle = "Director's Cut"
+title = "Objectif Obsidienne"
+
+[settings.general.app_icon.owl]
+subtitle = "Compagnon nocturne"
+title = "Hibou Sage"

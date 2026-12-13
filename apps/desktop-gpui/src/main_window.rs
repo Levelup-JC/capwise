@@ -6487,7 +6487,11 @@ impl MainWindow {
             .items_center()
             .gap(px(6.))
             .flex_shrink_0()
-            .child(img("images/app-icon.png").size(px(22.)).flex_shrink_0())
+            .child(
+                img(crate::app_icon::active_icon_atomic().image_asset())
+                    .size(px(22.))
+                    .flex_shrink_0(),
+            )
             .child(
                 div()
                     .text_size(px(15.))

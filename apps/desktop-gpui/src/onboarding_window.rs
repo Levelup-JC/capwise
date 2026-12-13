@@ -1159,7 +1159,7 @@ impl OnboardingWindow {
             .items_center()
             .gap(px(10.))
             .child(
-                img("images/app-icon.png")
+                img(crate::app_icon::active_image_asset(cx))
                     .size(px(40.))
                     .object_fit(ObjectFit::Contain),
             )

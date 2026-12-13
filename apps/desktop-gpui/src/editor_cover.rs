@@ -359,6 +359,7 @@ impl EditorWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Cover, cx);
         self.request_cover_candidates(false, window, cx);
     }
 
