@@ -1,23 +1,25 @@
+[![灵录 Capwise · 录下来，讲清楚。Windows、macOS 和 Linux 的免费开源录屏与剪辑工作台](website/public/assets/social-card.png)](https://capwise.qiaomu.ai/)
+
 # 灵录 Capwise
 
-**中文** · [English](#english)
+**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
 
-**录下来，讲清楚。**
+录屏或导入视频，跟着画面配音，生成双语字幕，再像改文档一样剪掉说错的句子。灵录把这些步骤放在同一个本地工程里，适合做产品演示、软件教程和课程讲解。基础录制、编辑与导出免费，无需注册。
 
-免费的开源 Mac 录屏与剪辑工作台。字幕、画面、配音、封面与 AI 助手，从录制到成片，在一个窗口里完成。
-A native Mac studio for screen recordings, captions, and AI-assisted editing.
+## 下载
 
-[官网与界面预览](https://capwise.qiaomu.ai/) · [下载 macOS 版](https://github.com/joeseesun/capwise/releases/latest/download/Capwise.dmg) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
+| 系统                        | 版本                                                                                          | 安装包                                                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Windows x64                 | [0.3.27 预览版](https://github.com/joeseesun/capwise/releases/tag/v0.3.27-platform-preview.1) | [下载 .exe](https://github.com/joeseesun/capwise/releases/download/v0.3.27-platform-preview.1/Capwise-Windows-x64-Setup.exe) |
+| macOS 13.3+ · Apple Silicon | [最新正式版](https://github.com/joeseesun/capwise/releases/latest)                            | [下载 .dmg](https://github.com/joeseesun/capwise/releases/latest/download/Capwise.dmg)                                       |
+| Linux x64 · Debian / Ubuntu | [0.3.27 预览版](https://github.com/joeseesun/capwise/releases/tag/v0.3.27-platform-preview.1) | [下载 .deb](https://github.com/joeseesun/capwise/releases/download/v0.3.27-platform-preview.1/Capwise-linux-x86_64.deb)      |
+| macOS · Intel               | [0.3.26 预览版](https://github.com/joeseesun/capwise/releases/tag/v0.3.26-platform-preview.1) | [下载 .dmg](https://github.com/joeseesun/capwise/releases/download/v0.3.26-platform-preview.1/Capwise-macOS-Intel.dmg)       |
 
-![真实灵录编辑器：原创演示工程、双语字幕、可编辑文字与多轨时间线](docs/assets/workbench.webp)
+预览版的功能和稳定性因平台而异。Windows 安装程序可能未签名。请核对对应发布页的附件名称与 SHA-256，保留系统安全检查。更多版本见 [Releases](https://github.com/joeseesun/capwise/releases)。
 
-_真实安装版界面。演示中的 NOVA 是原创虚构素材，不包含私人录屏；标题、字幕和缩放均在灵录中编辑。_
+![灵录编辑器，展示演示工程、双语字幕、文字图层与多轨时间线](docs/assets/workbench.webp)
 
-产品演示、操作教程、课程讲解，不必在录屏、字幕、配音和封面工具之间来回搬运。灵录把这些步骤放在一个本地编辑器里：先录下来，再慢慢打磨。
-
-[![最新版本](https://img.shields.io/github/v/release/joeseesun/capwise?label=macOS)](https://github.com/joeseesun/capwise/releases/latest) [![AGPLv3](https://img.shields.io/badge/license-AGPLv3-586B59)](LICENSE)
-
-适合做**产品演示、软件教程、课程录制和知识分享**。当前发布包支持 macOS 13.3+、Apple Silicon，经过 Developer ID 签名与 Apple 公证。
+上图是 macOS 版的实际界面。NOVA 是虚构的演示项目。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip)，可以直接试剪。
 
 ## 录完之后，少折腾几步
 
@@ -28,40 +30,43 @@ _真实安装版界面。演示中的 NOVA 是原创虚构素材，不包含私�
 
 ## 你可以用它做什么
 
-| 能力                   | 你得到的结果                                                             |
-| ---------------------- | ------------------------------------------------------------------------ |
-| 屏幕、摄像头与声音录制 | 把操作过程和讲解录进同一个项目                                           |
-| 时间线编辑             | 裁剪、缩放、转场、文字与形状标注，突出观众该看的地方                     |
-| 字幕工作台             | 在「内容 / 翻译 / 样式」中分别校对文字、审阅译文、调整外观               |
-| 双语字幕               | 选择常见语言或自定义目标语言，原文与译文分别设置颜色、描边、阴影与字体   |
-| 音乐与配音             | 从音频面板直接添加配乐或录制配音，调整音量与淡入淡出                     |
-| AI 剪辑助手            | 用一句话提出需求，审阅修改方案后应用，也可以撤销                         |
-| 助手内制作封面         | 从描述到背景生成、标题和时长设置、预览应用，在同一工作区完成             |
-| 模型与 ACP 接入        | 配置自己的模型服务，或连接本机已安装并登录的 ACP 助手                    |
-| 共享素材库与在线搜索   | 图片、音乐、视频以缩略图管理，跨项目复用；图片与视频搜索分别进入对应来源 |
-| 文字与贴纸             | 直接编辑文字、设置动效，使用可搜索的 Emoji 和 Lucide 图标                |
-| 提词器                 | 写稿与读稿分开，支持滚动、调速、跳行和录制联动                           |
-| 本地项目与导出         | 保存可继续编辑的项目，再导出成视频或字幕文件                             |
+| 能力                   | 你得到的结果                                                               |
+| ---------------------- | -------------------------------------------------------------------------- |
+| 屏幕、摄像头与声音录制 | 录下整屏、窗口或区域，按需加入讲解和系统声音。截图可标注、复制和保存       |
+| 虚拟形象               | 让 2.5D 形象跟随头部动作、表情和声音，支持导入立绘与头像包                 |
+| 录后工作流             | 按预设识别字幕、校对和翻译，增强人声、调整美颜与速度。AI 步骤需配置模型    |
+| 按文字剪辑             | 选中说错的句子，预览后剪掉对应的画面和声音，也能查找停顿与口头禅           |
+| 时间线编辑             | 按标记拆分镜头，用自动缩放、3D 透视、按键显示和箭头突出操作                |
+| 字幕工作台             | 在「内容 / 翻译 / 样式」中分别校对文字、审阅译文、调整外观                 |
+| 双语字幕               | 选择常见语言或自定义目标语言，原文与译文分别设置颜色、描边、阴影与字体     |
+| 音乐与配音             | 边看画面边配音，停录自动落轨。搜索和试听在线配乐，调整音量、闪避与淡入淡出 |
+| AI 剪辑助手            | 用一句话提出需求，审阅修改方案后应用，也可以撤销                           |
+| 助手内制作封面         | 从描述到背景生成、标题和时长设置、预览应用，在同一工作区完成               |
+| 模型与 ACP 接入        | 配置自己的模型服务，或连接本机已安装并登录的 ACP 助手                      |
+| 共享素材库与在线搜索   | 图片、音乐、视频以缩略图管理，跨项目复用；图片与视频搜索分别进入对应来源   |
+| 文字与贴纸             | 直接编辑文字、设置动效，使用可搜索的 Emoji 和 Lucide 图标                  |
+| 提词器                 | 写稿与读稿分开，支持滚动、调速、跳行和录制联动                             |
+| 画面与隐私             | 调整画中画、光标和背景，用关键帧控制图层动画，遮挡敏感信息                 |
+| 多平台封面             | 用安全区和缩略图检查标题位置，导出 YouTube、B 站、小红书和视频号封面       |
+| 本地项目与导出         | 保存可继续编辑的项目，再导出 MP4、GIF 或 SRT / VTT 字幕                    |
 
-## 五分钟开始
+## 开始录制
 
-使用 Homebrew 一行安装：
+1. 从[下载表](#下载)选择对应系统和处理器。Windows 运行安装程序，Debian / Ubuntu 用系统安装程序打开 .deb，Mac 打开 DMG 后将 Capwise 拖入「应用程序」。
+2. 按需授权屏幕录制、麦克风和摄像头。选择整屏、窗口或区域，也可以导入已有视频。
+3. 录完先检查字幕和自动缩放。需要补讲时，边播放边录制配音。调整画幅后导出视频，或单独导出 SRT / VTT。
+
+Apple Silicon Mac 也可以通过 Homebrew 安装正式版：
 
 ```bash
 brew install --cask joeseesun/tap/capwise
 ```
 
-或手动下载安装：
+AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内容生成和封面生成。想自己控制录后处理，可以在「通用 → 录后工作流预设」调整或关闭各步骤。
 
-1. 下载 Apple Silicon 版 [Capwise.dmg](https://github.com/joeseesun/capwise/releases/latest/download/Capwise.dmg)。
-2. 打开 DMG，将 **Capwise** 拖到 **Applications**，再启动「灵录」。
-3. 按引导授权屏幕录制；需要录人声或摄像头时，再授予相应权限。
-4. 录制一段视频，或导入已有视频。在编辑器中处理字幕、画面和声音。
-5. 点击「导出」，选择输出设置和保存位置。
+### 用虚拟形象讲解
 
-基础录制与编辑不需要注册 Cap 云服务账号。AI 功能可选：请在「设置 → AI 模型」中配置自己的服务。
-
-本次提供 **macOS 13.3+、Apple Silicon** 安装包。Intel、Windows 和 Linux 暂未提供本项目验证过的发布包。
+在摄像头工具栏选择虚拟形象，脸部追踪在本机运行。打开「设置 → 虚拟形象」切换内置角色、导入立绘或头像包，也可以通过内置 CLI 的 `cap avatar` 命令组查看规格、导入和切换形象。具体支持情况取决于平台和版本。
 
 ## 先打开一份好看的工程
 
@@ -146,7 +151,7 @@ ACP 使用本机已有的登录状态。不同适配器的安装、登录和模�
 灵录基于 [Cap](https://github.com/CapSoftware/Cap)，桌面界面使用 Rust + GPUI，媒体管线使用项目中的录制、渲染和导出 crates。
 
 <details>
-<summary>从源码构建</summary>
+<summary>在 macOS 上从源码构建</summary>
 
 需要 macOS、Xcode Command Line Tools、Rust、Bun 及项目的原生媒体依赖。桌面应用拥有独立 Cargo workspace。首次准备会下载原生依赖及打过补丁的 GPUI 源码。
 
@@ -168,7 +173,7 @@ cargo build --bin cap-gpui
 
 ## 反馈与来源
 
-遇到问题请提交 [Issue](https://github.com/joeseesun/capwise/issues)，附上应用版本、macOS 版本和复现步骤。**请勿上传 API Key 或未经处理的私人录屏。**
+遇到问题请提交 [Issue](https://github.com/joeseesun/capwise/issues)，附上应用版本、操作系统版本、处理器架构和复现步骤。**请勿上传 API Key 或未经处理的私人录屏。**
 
 - 基于 Cap，保留上游版权与许可；主要代码为 AGPLv3，部分录制与相机 crates 为 MIT，详见 [LICENSE](LICENSE)。
 - 助手交互参考 [Qiaomu Agent](https://github.com/joeseesun/Qiaomu-agent)，在原生 GPUI 界面中实现。
@@ -183,25 +188,26 @@ cargo build --bin cap-gpui
 
 ## English
 
-**Capwise (灵录)** is a local-first Mac screen recording and editing studio, based on Cap. Record a demo, refine captions, add narration or music, create a cover, and export your video in one workspace.
+**Capwise (灵录)** is a free, open-source screen recorder and video editor for Windows, macOS and Linux, based on Cap. Record a tutorial, edit by transcript, add bilingual captions and narration, and export a finished video from one local project.
 
 ### Install
 
-Install via Homebrew:
+[Choose a download](https://capwise.qiaomu.ai/#download) or use the [package table](#下载) above.
 
-```bash
-brew install --cask joeseesun/tap/capwise
-```
+- **Windows x64** · Run the preview installer (.exe). It may be unsigned. Check the release asset and SHA-256 before opening it.
+- **macOS** · Choose the stable Apple Silicon release (macOS 13.3+) or the Intel preview. Open the DMG and drag Capwise to Applications. On Apple Silicon you can also use `brew install --cask joeseesun/tap/capwise`.
+- **Linux x64** · Open the preview .deb in your Debian or Ubuntu package installer.
 
-Or download the Apple Silicon [Capwise.dmg](https://github.com/joeseesun/capwise/releases/latest/download/Capwise.dmg), drag Capwise to Applications, and follow the recording permission guide. This release targets macOS 13.3+ on Apple Silicon. Intel, Windows, and Linux packages have not been verified for this fork.
+Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip) without configuring an AI provider.
 
 Core recording and editing do not require a Cap Cloud account. Optional AI features use your own model providers or installed ACP agents. Configure speech recognition, text generation, and image generation separately in Settings → AI Models.
 
-Published macOS packages are Developer ID signed and Apple notarized. See the [release notes](https://github.com/joeseesun/capwise/releases) for version-specific verification. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip) without configuring any AI provider.
-
 ### Highlights
 
-- Native Rust + GPUI editor with a timeline, zooms, captions, music, narration, and annotations.
+- Record a screen, window or region, or annotate a screenshot. Present with a camera or a 2.5D avatar with on-device face tracking and lip sync.
+- Automate captions, voice enhancement and playback speed after recording. Review pauses and remove speech by editing the transcript.
+- Record narration in sync with playback, browse the [music library](https://capwise.qiaomu.ai/music/), animate overlays with keyframes, mask private details and export platform-specific covers.
+- Native Rust + GPUI editor with timeline markers, 3D shots, keystroke overlays and MP4, GIF, SRT and VTT export.
 - Separate content, translation, and style workspaces; independent original/translated subtitle styling.
 - An editing assistant that proposes changes for review before applying them, with undo support.
 - In-assistant cover generation and application, editable titles and cover duration (1 second for a new cover).
