@@ -221,7 +221,11 @@ pub fn set_recording(recording: bool, cx: &mut App) {
         tray.icon
             .set_menu(Some(Box::new(tray.native_menu.menu.clone())));
     }
-    let bytes = if recording { STOP_ICON } else { DEFAULT_ICON };
+    let bytes = if recording {
+        STOP_ICON
+    } else {
+        crate::app_icon::active_tray_png_atomic().unwrap_or(DEFAULT_ICON)
+    };
     match decode_tray_icon(bytes) {
         Ok(icon) => {
             if let Err(error) = tray.icon.set_icon(Some(icon)) {
@@ -303,6 +307,25 @@ pub fn refresh_menu(cx: &mut App) {
         tray.icon.set_menu(Some(Box::new(native_menu.menu.clone())));
     }
     tray.native_menu = native_menu;
+}
+
+pub fn refresh_icon(cx: &mut App) {
+    if !cx.has_global::<Tray>() {
+        return;
+    }
+    let tray = cx.global::<Tray>();
+    if tray.recording {
+        return;
+    }
+    let bytes = crate::app_icon::active_tray_png_atomic().unwrap_or(DEFAULT_ICON);
+    match decode_tray_icon(bytes) {
+        Ok(icon) => {
+            if let Err(error) = tray.icon.set_icon(Some(icon)) {
+                tracing::warn!("failed to update the Windows tray icon: {error}");
+            }
+        }
+        Err(error) => tracing::warn!("failed to decode the Windows tray icon: {error:#}"),
+    }
 }
 
 #[cfg(test)]

@@ -1789,6 +1789,7 @@ impl EditorWindow {
         {
             return;
         }
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Assistant, cx);
         let Some(provider) = self.assistant_source() else {
             self.assistant.error = Some(tr::editor::assistant::configure().into());
             cx.notify();
@@ -1933,6 +1934,7 @@ impl EditorWindow {
         {
             return;
         }
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Assistant, cx);
         let Some(preview) = self.assistant.preview.as_ref() else {
             return;
         };

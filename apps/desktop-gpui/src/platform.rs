@@ -2199,6 +2199,40 @@ mod mac {
         }
     }
 
+    pub fn set_custom_dock_icon(png: &[u8]) {
+        use objc2::{class, msg_send};
+        unsafe {
+            let data: *mut AnyObject = msg_send![
+                class!(NSData),
+                dataWithBytes: png.as_ptr().cast::<std::ffi::c_void>(),
+                length: png.len(),
+            ];
+            if data.is_null() {
+                return;
+            }
+            let alloc: *mut AnyObject = msg_send![class!(NSImage), alloc];
+            let raw: *mut AnyObject = msg_send![alloc, initWithData: data];
+            let Some(image) = Retained::from_raw(raw) else {
+                return;
+            };
+            let app: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
+            if !app.is_null() {
+                let _: () = msg_send![app, setApplicationIconImage: &*image];
+            }
+        }
+    }
+
+    pub fn reset_bundle_dock_icon() {
+        use objc2::{class, msg_send};
+        unsafe {
+            let app: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication];
+            if !app.is_null() {
+                let nil: *const AnyObject = std::ptr::null();
+                let _: () = msg_send![app, setApplicationIconImage: nil];
+            }
+        }
+    }
+
     pub fn close_native(native: &NativeWindow) {
         use objc2::{msg_send, sel};
         unsafe {
@@ -3244,6 +3278,8 @@ mod stub {
 
     pub fn close_native(_native: &NativeWindow) {}
     pub fn set_dock_icon(_png: &[u8]) {}
+    pub fn set_custom_dock_icon(_png: &[u8]) {}
+    pub fn reset_bundle_dock_icon() {}
     pub fn show_about_panel(_name: &str, _version: &str) {}
     pub fn escape_hotkey_events() -> flume::Receiver<()> {
         // A channel whose sender is dropped immediately: the drain task's

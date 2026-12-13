@@ -258,6 +258,8 @@ const IMAGES: &[(&str, &[u8])] = assets!("images":
     "about-wechat-qr.jpg",
     "about-reward-qr.png",
     "app-icon.png",
+    "app-icon-owl.png",
+    "app-icon-lens.png",
 );
 
 const ONBOARDING: &[(&str, &[u8])] = &[

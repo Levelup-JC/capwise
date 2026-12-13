@@ -849,6 +849,9 @@ pub struct SettingsWindow {
     _sign_in_subscriptions: [gpui::Subscription; 2],
     user_profile: Option<UserProfile>,
     profile_image: Option<Arc<RenderImage>>,
+    share_card_feedback: Option<(bool, SharedString)>,
+    pub(crate) about_version_clicks: u8,
+    pub(crate) about_egg_notice: Option<SharedString>,
     keyboard_nav: bool,
     _keyboard_nav: gpui::Subscription,
 }
@@ -1010,6 +1013,9 @@ impl SettingsWindow {
             _sign_in_subscriptions: sign_in_subscriptions,
             user_profile,
             profile_image: None,
+            share_card_feedback: None,
+            about_version_clicks: 0,
+            about_egg_notice: None,
             keyboard_nav: false,
             _keyboard_nav: keyboard_nav,
         }
@@ -3385,8 +3391,12 @@ impl SettingsWindow {
     /// where recordings go. Everything else waits for the About page's
     /// advanced switch.
     fn render_general(&self, window: &Window, cx: &mut Context<Self>) -> Vec<gpui::AnyElement> {
-        let mut sections = Vec::with_capacity(10);
+        let mut sections = Vec::with_capacity(11);
+        if let Some(banner) = self.render_app_icon_unlock_banner(cx) {
+            sections.push(banner);
+        }
         sections.push(self.render_appearance(cx).into_any_element());
+        sections.push(self.render_app_icon_section(cx).into_any_element());
         sections.push(self.render_language(cx).into_any_element());
         sections.extend([self.render_recording(cx).into_any_element()]);
         if self.settings.show_advanced_settings {
@@ -3751,6 +3761,417 @@ impl SettingsWindow {
             None,
             vec![self.card(true).child(tiles).into_any_element()],
         )
+    }
+
+    fn render_app_icon_unlock_banner(&self, cx: &mut Context<Self>) -> Option<gpui::AnyElement> {
+        let announcement = crate::app_icon::pending_announcement(cx)?;
+        let theme = self.theme;
+        let reason_copy = match announcement.reason {
+            crate::app_icon::UnlockReason::NightOwl => {
+                tr::settings::general::app_icon::reason_night_owl()
+            }
+            crate::app_icon::UnlockReason::SharedCard => {
+                tr::settings::general::app_icon::reason_share_card()
+            }
+            crate::app_icon::UnlockReason::Exports => {
+                tr::settings::general::app_icon::reason_exports()
+            }
+            crate::app_icon::UnlockReason::DirectorMilestones => {
+                tr::settings::general::app_icon::reason_director()
+            }
+            crate::app_icon::UnlockReason::EasterEgg => {
+                tr::settings::general::app_icon::reason_easter_egg()
+            }
+        };
+        let target_icon = announcement.icon;
+
+        Some(
+            div()
+                .flex()
+                .flex_row()
+                .items_center()
+                .justify_between()
+                .gap(px(12.))
+                .px(px(14.))
+                .py(px(12.))
+                .rounded(px(10.))
+                .bg(theme.settings_card_bg())
+                .border_1()
+                .border_color(theme.blue_9)
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .gap(px(12.))
+                        .min_w_0()
+                        .child(img(target_icon.image_asset()).size(px(40.)).flex_shrink_0())
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(2.))
+                                .min_w_0()
+                                .child(
+                                    div()
+                                        .text_size(px(13.))
+                                        .font_weight(FontWeight::SEMIBOLD)
+                                        .text_color(theme.settings_text())
+                                        .child(
+                                            tr::settings::general::app_icon::banner_unlocked_title(
+                                                target_icon.title(),
+                                            ),
+                                        ),
+                                )
+                                .child(
+                                    div()
+                                        .text_size(px(11.5))
+                                        .text_color(theme.settings_muted())
+                                        .child(reason_copy),
+                                ),
+                        ),
+                )
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .gap(px(8.))
+                        .flex_shrink_0()
+                        .child(self.button(
+                            "app-icon-banner-apply",
+                            (ui::ButtonVariant::Blue, None),
+                            tr::settings::general::app_icon::banner_apply(),
+                            false,
+                            cx,
+                            move |_, _, cx| {
+                                crate::app_icon::select(target_icon, cx);
+                            },
+                        ))
+                        .child(self.button(
+                            "app-icon-banner-dismiss",
+                            (ui::ButtonVariant::Gray, None),
+                            tr::settings::general::app_icon::banner_dismiss(),
+                            false,
+                            cx,
+                            |_, _, cx| {
+                                crate::app_icon::dismiss_announcement(cx);
+                            },
+                        )),
+                )
+                .into_any_element(),
+        )
+    }
+
+    fn render_app_icon_section(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = self.theme;
+        let progress = crate::app_icon::snapshot(cx);
+        let active = progress.effective_selected();
+
+        let cards = div().flex().flex_row().gap(px(12.)).children(
+            crate::app_icon::AppIcon::ALL.iter().copied().map(|icon| {
+                let unlocked = progress.is_unlocked(icon);
+                let selected = icon == active;
+                let badge_label = if selected {
+                    tr::settings::general::app_icon::status_active()
+                } else if unlocked {
+                    tr::settings::general::app_icon::status_unlocked()
+                } else {
+                    tr::settings::general::app_icon::status_locked()
+                };
+
+                let progress_block = match icon {
+                    crate::app_icon::AppIcon::Classic => div().h(px(14.)),
+                    crate::app_icon::AppIcon::Owl => {
+                        let done = progress
+                            .export_count
+                            .min(crate::app_icon::OWL_EXPORT_TARGET);
+                        let ratio = (done as f32) / (crate::app_icon::OWL_EXPORT_TARGET as f32);
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(5.))
+                            .w_full()
+                            .child(self.render_icon_progress_row(
+                                tr::settings::general::app_icon::owl_rule_exports(
+                                    done,
+                                    crate::app_icon::OWL_EXPORT_TARGET,
+                                ),
+                                if unlocked { 1.0 } else { ratio },
+                            ))
+                            .when(!unlocked, |this| {
+                                this.child(
+                                    div()
+                                        .text_size(px(10.5))
+                                        .text_color(theme.settings_muted())
+                                        .child(tr::settings::general::app_icon::owl_rule_night()),
+                                )
+                            })
+                    }
+                    crate::app_icon::AppIcon::Lens => {
+                        let exp_done = progress
+                            .export_count
+                            .min(crate::app_icon::LENS_EXPORT_TARGET);
+                        let feat_done = progress
+                            .feature_count()
+                            .min(crate::app_icon::LENS_FEATURE_TARGET);
+                        let min_target = crate::app_icon::LENS_RECORDED_SECONDS_TARGET / 60;
+                        let min_done = progress.recorded_minutes().min(min_target);
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(5.))
+                            .w_full()
+                            .child(self.render_icon_progress_row(
+                                tr::settings::general::app_icon::lens_rule_exports(
+                                    exp_done,
+                                    crate::app_icon::LENS_EXPORT_TARGET,
+                                ),
+                                if unlocked {
+                                    1.0
+                                } else {
+                                    (exp_done as f32) / (crate::app_icon::LENS_EXPORT_TARGET as f32)
+                                },
+                            ))
+                            .child(self.render_icon_progress_row(
+                                tr::settings::general::app_icon::lens_rule_features(
+                                    feat_done,
+                                    crate::app_icon::LENS_FEATURE_TARGET,
+                                ),
+                                if unlocked {
+                                    1.0
+                                } else {
+                                    (feat_done as f32)
+                                        / (crate::app_icon::LENS_FEATURE_TARGET as f32)
+                                },
+                            ))
+                            .child(self.render_icon_progress_row(
+                                tr::settings::general::app_icon::lens_rule_minutes(
+                                    min_done, min_target,
+                                ),
+                                if unlocked {
+                                    1.0
+                                } else {
+                                    (min_done as f32) / (min_target as f32)
+                                },
+                            ))
+                    }
+                };
+
+                div()
+                    .id(SharedString::from(format!("app-icon-{}", icon.id())))
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_w_0()
+                    .items_center()
+                    .justify_between()
+                    .gap(px(10.))
+                    .p(px(12.))
+                    .rounded(px(10.))
+                    .bg(theme.settings_card_bg())
+                    .border_2()
+                    .border_color(if selected {
+                        theme.blue_9.into()
+                    } else {
+                        Hsla::from(theme.gray_4)
+                    })
+                    .when(unlocked, |this| {
+                        this.cursor_pointer()
+                            .when(!selected, |this| {
+                                this.hover(|style| style.border_color(Hsla::from(theme.gray_6)))
+                            })
+                            .active(|style| style.opacity(0.85))
+                            .on_click(cx.listener(move |_, _, _, cx| {
+                                crate::app_icon::select(icon, cx);
+                            }))
+                    })
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .items_center()
+                            .gap(px(8.))
+                            .w_full()
+                            .child(
+                                div()
+                                    .relative()
+                                    .size(px(64.))
+                                    .child(
+                                        img(icon.image_asset())
+                                            .size(px(64.))
+                                            .when(!unlocked, |this| this.opacity(0.92)),
+                                    )
+                                    .when(!unlocked, |this| {
+                                        this.child(
+                                            div()
+                                                .absolute()
+                                                .bottom(px(0.))
+                                                .right(px(0.))
+                                                .size(px(22.))
+                                                .rounded_full()
+                                                .bg(theme.gray_2)
+                                                .border_1()
+                                                .border_color(theme.gray_5)
+                                                .flex()
+                                                .items_center()
+                                                .justify_center()
+                                                .child(
+                                                    svg()
+                                                        .path("icons/lock.svg")
+                                                        .size(px(11.))
+                                                        .text_color(theme.settings_muted()),
+                                                ),
+                                        )
+                                    }),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_col()
+                                    .items_center()
+                                    .gap(px(2.))
+                                    .child(
+                                        div()
+                                            .text_size(px(12.5))
+                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(theme.settings_text())
+                                            .child(icon.title()),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_size(px(11.))
+                                            .text_color(theme.settings_muted())
+                                            .child(icon.subtitle()),
+                                    ),
+                            )
+                            .child(
+                                div()
+                                    .px(px(8.))
+                                    .py(px(2.))
+                                    .rounded_full()
+                                    .bg(if selected {
+                                        Hsla::from(theme.blue_9).opacity(0.16)
+                                    } else {
+                                        Hsla::from(theme.gray_3)
+                                    })
+                                    .text_size(px(10.5))
+                                    .font_weight(FontWeight::MEDIUM)
+                                    .text_color(if selected {
+                                        Hsla::from(theme.blue_9)
+                                    } else {
+                                        theme.settings_muted()
+                                    })
+                                    .child(badge_label),
+                            ),
+                    )
+                    .child(progress_block)
+            }),
+        );
+
+        let share_row = div()
+            .flex()
+            .flex_row()
+            .items_center()
+            .justify_between()
+            .gap(px(12.))
+            .pt(px(10.))
+            .border_t_1()
+            .border_color(theme.gray_4)
+            .child(
+                div().flex().flex_col().gap(px(2.)).min_w_0().child(
+                    div()
+                        .text_size(px(12.))
+                        .text_color(self.share_card_feedback.as_ref().map_or(
+                            theme.settings_muted(),
+                            |(ok, _)| {
+                                if *ok {
+                                    Hsla::from(theme.blue_9)
+                                } else {
+                                    Hsla::from(theme.red_9)
+                                }
+                            },
+                        ))
+                        .child(
+                            self.share_card_feedback
+                                .as_ref()
+                                .map(|(_, text)| text.clone())
+                                .unwrap_or_else(|| {
+                                    SharedString::from(
+                                        tr::settings::general::app_icon::owl_rule_night(),
+                                    )
+                                }),
+                        ),
+                ),
+            )
+            .child(self.button(
+                "app-icon-copy-share-card",
+                (ui::ButtonVariant::Gray, Some("icons/copy.svg")),
+                tr::settings::general::app_icon::owl_share_action(),
+                false,
+                cx,
+                |this, _, cx| match crate::app_icon::generate_and_copy_share_card(cx) {
+                    Ok(outcome) => {
+                        let message = if outcome.newly_unlocked_owl {
+                            tr::settings::general::app_icon::owl_share_copied()
+                        } else {
+                            tr::settings::general::app_icon::owl_share_copied_again()
+                        };
+                        this.share_card_feedback = Some((true, SharedString::from(message)));
+                        cx.notify();
+                    }
+                    Err(error) => {
+                        this.share_card_feedback = Some((false, SharedString::from(error)));
+                        cx.notify();
+                    }
+                },
+            ));
+
+        self.section(
+            tr::settings::general::app_icon::title(),
+            Some(tr::settings::general::app_icon::description()),
+            None,
+            vec![
+                self.card(true)
+                    .flex()
+                    .flex_col()
+                    .gap(px(12.))
+                    .child(cards)
+                    .child(share_row)
+                    .into_any_element(),
+            ],
+        )
+    }
+
+    fn render_icon_progress_row(&self, label: String, ratio: f32) -> impl IntoElement {
+        let theme = self.theme;
+        let clamped = ratio.clamp(0.0, 1.0);
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(3.))
+            .w_full()
+            .child(
+                div()
+                    .text_size(px(10.5))
+                    .text_color(theme.settings_muted())
+                    .child(label),
+            )
+            .child(
+                div()
+                    .w_full()
+                    .h(px(4.))
+                    .rounded_full()
+                    .bg(theme.gray_4)
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .h_full()
+                            .w(gpui::relative(clamped))
+                            .rounded_full()
+                            .bg(theme.blue_9),
+                    ),
+            )
     }
 
     fn language_preference(&self) -> i18n::Preference {

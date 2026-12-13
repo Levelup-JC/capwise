@@ -1293,6 +1293,7 @@ impl EditorWindow {
     }
 
     fn translate_captions(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::Captions, cx);
         self.cancel_caption_export_wait(cx);
         self.translate_captions_with_mode(window, cx, None);
     }

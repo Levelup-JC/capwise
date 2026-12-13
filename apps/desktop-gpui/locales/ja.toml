@@ -4144,3 +4144,41 @@ intro_hint = "動画の冒頭をデザインします。PNG としても書き�
 outro_hint = "最後のクリップの後にエンディングを追加します。"
 preview_card = "キャンバスに表示"
 elements = "要素"
+
+[settings.general.app_icon]
+about_egg_unlocked = "隠しイースターエッグを発見しました。すべてのアプリアイコンが解放されました。"
+banner_apply = "今すぐ切替"
+banner_dismiss = "あとで"
+banner_unlocked_title = "新しいアイコンを解放：{name}"
+description = "Dock とメニューバーのアイコンを変更します。制作マイルストーンや隠し条件でアイコンを解放できます。"
+lens_rule_exports = "書き出し {done}/{total}"
+lens_rule_features = "AI 機能 {done}/{total}"
+lens_rule_minutes = "録画 {done}/{total} 分"
+owl_rule_exports = "{done}/{total} 件を書き出し"
+owl_rule_night = "または深夜 23:00–05:00 に出会う"
+owl_share_action = "紹介カードをコピーして解放"
+owl_share_copied = "カードをコピーしました · フクロウを解放"
+owl_share_copied_again = "カードをクリップボードにコピーしました"
+reason_director = "3 つのクリエイター実績をすべて達成しました"
+reason_easter_egg = "隠し条件により全アイコンを解放しました"
+reason_exports = "書き出しマイルストーンを達成しました"
+reason_night_owl = "ナイトオウル実績を達成しました"
+reason_share_card = "紹介カードのシェアありがとうございます"
+share_card_exports = "書き出し"
+share_card_minutes = "録画"
+status_active = "使用中"
+status_locked = "ロック中"
+status_unlocked = "解放済み"
+title = "アプリアイコン"
+
+[settings.general.app_icon.classic]
+subtitle = "標準ロゴ"
+title = "クラシック"
+
+[settings.general.app_icon.lens]
+subtitle = "ディレクターズカット"
+title = "オブシディアンレンズ"
+
+[settings.general.app_icon.owl]
+subtitle = "深夜の相棒"
+title = "ワイズオウル"

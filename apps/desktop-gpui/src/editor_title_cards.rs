@@ -700,6 +700,7 @@ impl EditorWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        crate::app_icon::record_feature(crate::app_icon::CreatorFeature::TitleCard, cx);
         self.end_field_edit(cx);
         self.close_color_picker(cx);
         self.sidebar.title_cards.error = None;

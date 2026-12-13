@@ -53,6 +53,9 @@ fn settings_fixture(window: &mut Window, cx: &mut Context<SettingsWindow>) -> Se
         _sign_in_subscriptions: std::array::from_fn(|_| gpui::Subscription::new(|| {})),
         user_profile: None,
         profile_image: None,
+        share_card_feedback: None,
+        about_version_clicks: 0,
+        about_egg_notice: None,
         keyboard_nav: false,
         _keyboard_nav: gpui::Subscription::new(|| {}),
     }

@@ -1419,6 +1419,7 @@ impl EditorWindow {
                                 ui.copy_completed_export(path, |path| {
                                     platform::copy_file_to_clipboard(path, cx)?;
                                     crate::app_sounds::play_notification();
+                                    crate::app_icon::record_export(cx);
                                     Ok(())
                                 });
                             }
@@ -1433,6 +1434,7 @@ impl EditorWindow {
                                     if notify_file_save {
                                         crate::app_sounds::play_notification();
                                     }
+                                    crate::app_icon::record_export(cx);
                                 });
                             }
                             cx.notify();
@@ -1788,6 +1790,7 @@ impl EditorWindow {
                                             link,
                                         ));
                                         crate::app_sounds::play_notification();
+                                        crate::app_icon::record_export(cx);
                                     });
                                 }
                                 cx.notify();

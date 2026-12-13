@@ -4144,3 +4144,41 @@ intro_hint = "Gestalte den Anfang des Videos. Du kannst ihn auch als PNG exporti
 outro_hint = "Füge nach dem letzten Clip einen Abspann hinzu."
 preview_card = "Auf der Leinwand anzeigen"
 elements = "Elemente"
+
+[settings.general.app_icon]
+about_egg_unlocked = "Verstecktes Easter Egg entdeckt: Alle App-Symbole sind jetzt freigeschaltet."
+banner_apply = "Jetzt wechseln"
+banner_dismiss = "Später"
+banner_unlocked_title = "Neues Symbol freigeschaltet: {name}"
+description = "Passe dein Dock- und Menüleisten-Symbol an. Erreiche Meilensteine oder entdecke Easter Eggs."
+lens_rule_exports = "Exporte {done}/{total}"
+lens_rule_features = "KI-Funktionen {done}/{total}"
+lens_rule_minutes = "Aufgenommen {done}/{total} Min."
+owl_rule_exports = "{done}/{total} Projekte exportieren"
+owl_rule_night = "Oder nachts zwischen 23:00–05:00 treffen"
+owl_share_action = "Empfehlungskarte kopieren & freischalten"
+owl_share_copied = "Karte kopiert · Weise Eule freigeschaltet"
+owl_share_copied_again = "Karte in die Zwischenablage kopiert"
+reason_director = "Alle drei Regie-Meilensteine abgeschlossen"
+reason_easter_egg = "Verstecktes Easter Egg entdeckt"
+reason_exports = "Export-Meilenstein erreicht"
+reason_night_owl = "Nachteulen-Erfolg freigeschaltet"
+reason_share_card = "Danke fürs Teilen deiner Capwise-Karte"
+share_card_exports = "Exporte"
+share_card_minutes = "Aufgenommen"
+status_active = "Aktiv"
+status_locked = "Gesperrt"
+status_unlocked = "Freigeschaltet"
+title = "App-Symbol"
+
+[settings.general.app_icon.classic]
+subtitle = "Standard-Logo"
+title = "Klassik-Rahmen"
+
+[settings.general.app_icon.lens]
+subtitle = "Director's Cut"
+title = "Obsidian-Linse"
+
+[settings.general.app_icon.owl]
+subtitle = "Nachteulen-Begleiter"
+title = "Weise Eule"

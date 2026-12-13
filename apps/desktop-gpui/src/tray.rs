@@ -47,6 +47,9 @@ const THUMBNAIL_SIZE: u32 = 32;
 /// tints them for the current menu-bar appearance.
 #[cfg(target_os = "macos")]
 fn mode_icon(mode: Mode) -> &'static [u8] {
+    if let Some(custom) = crate::app_icon::active_tray_png_atomic() {
+        return custom;
+    }
     match mode {
         Mode::Studio => include_bytes!("../assets/tray/tray-default-icon-studio.png"),
         Mode::Instant => include_bytes!("../assets/tray/tray-default-icon-instant.png"),
@@ -1899,6 +1902,16 @@ mod mac {
     pub fn refresh_menu(cx: &mut App) {
         rebuild(cx);
     }
+
+    pub fn refresh_icon(cx: &mut App) {
+        if !cx.has_global::<Tray>() {
+            return;
+        }
+        let tray = cx.global::<Tray>();
+        if !tray.recording {
+            set_button_image(tray, mode_icon(tray.mode));
+        }
+    }
 }
 
 #[cfg(target_os = "windows")]
@@ -1918,6 +1931,7 @@ mod stub {
     pub fn mode_changed(_mode: crate::main_window::Mode, _cx: &mut App) {}
     pub fn refresh_previous(_cx: &mut App) {}
     pub fn refresh_menu(_cx: &mut App) {}
+    pub fn refresh_icon(_cx: &mut App) {}
     pub fn previous_items(_cx: &App) -> Vec<PreviousItem> {
         scan_previous(false)
     }

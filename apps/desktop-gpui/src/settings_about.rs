@@ -87,7 +87,7 @@ impl SettingsWindow {
             .flex_col()
             .items_center()
             .pt(px(28.))
-            .child(img("images/app-icon.png").size(px(76.)))
+            .child(img(crate::app_icon::active_image_asset(cx)).size(px(76.)))
             .child(
                 div()
                     .mt(px(14.))
@@ -99,7 +99,12 @@ impl SettingsWindow {
             )
             .child(
                 div()
+                    .id("about-version-easter-egg")
                     .mt(px(4.))
+                    .px(px(6.))
+                    .py(px(2.))
+                    .rounded(px(6.))
+                    .cursor_pointer()
                     .font_family(MONO_FONT)
                     .text_size(px(11.))
                     .text_color(theme.settings_muted())
@@ -107,8 +112,32 @@ impl SettingsWindow {
                         "{} {}",
                         tr::brand::alt_name(),
                         env!("CARGO_PKG_VERSION")
-                    )),
+                    ))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.about_version_clicks = this.about_version_clicks.saturating_add(1);
+                        if this.about_version_clicks >= 5 {
+                            this.about_version_clicks = 0;
+                            crate::app_icon::unlock_all_easter_egg(cx);
+                            this.about_egg_notice = Some(SharedString::from(
+                                tr::settings::general::app_icon::about_egg_unlocked(),
+                            ));
+                            cx.notify();
+                        }
+                    })),
             )
+            .when_some(self.about_egg_notice.clone(), |this, notice| {
+                this.child(
+                    div()
+                        .mt(px(6.))
+                        .px(px(10.))
+                        .py(px(4.))
+                        .rounded_full()
+                        .bg(gpui::Hsla::from(theme.blue_9).opacity(0.14))
+                        .text_size(px(11.5))
+                        .text_color(theme.blue_9)
+                        .child(notice),
+                )
+            })
             .child(
                 div()
                     .mt(px(12.))
