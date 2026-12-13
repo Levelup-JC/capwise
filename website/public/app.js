@@ -1,4 +1,66 @@
+/**
+ * [INPUT]: 首页 DOM、媒体查询和可选的 3D 模块。
+ * [OUTPUT]: 提供导航、演示、截图、复制和弹窗交互。
+ * [POS]: 官网交互入口。静态下载不依赖此文件。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+const scene = document.querySelector("[data-scene]");
+if (
+	!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+	!navigator.connection?.saveData &&
+	window.WebGL2RenderingContext
+) {
+	import(scene.dataset.scene)
+		.then(({ mount }) => mount(scene))
+		.catch(() => {
+			scene.hidden = true;
+		});
+}
+const menu = document.querySelector(".menu");
+function showMenu(open) {
+	menu.setAttribute("aria-expanded", String(open));
+	menu.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+	menu.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
+	document.querySelector("#nav").classList.toggle("open", open);
+}
+menu.addEventListener("click", () => {
+	const open = menu.getAttribute("aria-expanded") !== "true";
+	showMenu(open);
+	if (open) document.querySelector("#nav a").focus({ preventScroll: true });
+});
+document.querySelector(".site-header").addEventListener("focusout", (event) => {
+	if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+		showMenu(false);
+});
+document.addEventListener("click", (e) => {
+	if (!menu.contains(e.target)) showMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+	if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+		showMenu(false);
+		menu.focus();
+	}
+});
+const demo = document.querySelector("#demo");
+const video = demo.querySelector("video");
+document.querySelector("#watch").addEventListener("click", (e) => {
+	if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+	e.preventDefault();
+	demo.showModal();
+	window.umami?.track("watch-demo");
+	video.play().catch(() => {
+		video.controls = true;
+	});
+});
+demo.addEventListener("close", () => video.pause());
+
 const tours = {
+	editor: {
+		image: "workbench.webp",
+		title: "多轨时间线",
+		description: "在同一条时间线上对齐画面、配音、音乐和字幕。",
+		alt: "灵录编辑器与多轨时间线",
+	},
 	captions: {
 		image: "captions.webp",
 		title: "字幕不只是生成，还要改得顺、看得清。",
@@ -27,7 +89,7 @@ const title = document.querySelector("#tour-title");
 const description = document.querySelector("#tour-description");
 const panel = document.querySelector("#tour-panel");
 
-function selectTour(tab) {
+function selectTour(tab, update = true) {
 	const tour = tours[tab.dataset.tour];
 	if (!tour) return;
 	for (const item of tabs) {
@@ -35,12 +97,21 @@ function selectTour(tab) {
 		item.setAttribute("aria-selected", String(selected));
 		item.tabIndex = selected ? 0 : -1;
 	}
+	if (update) {
+		const url = new URL(location.href);
+		url.searchParams.set("view", tab.dataset.tour);
+		history.replaceState(null, "", url);
+	}
 	image.src = `/assets/${tour.image}`;
 	image.alt = tour.alt;
 	title.textContent = tour.title;
 	description.textContent = tour.description;
 	panel.setAttribute("aria-labelledby", tab.id);
 }
+
+const initial = new URLSearchParams(location.search).get("view");
+const active = tabs.find((tab) => tab.dataset.tour === initial);
+if (active) selectTour(active, false);
 
 for (const [index, tab] of tabs.entries()) {
 	tab.addEventListener("click", () => selectTour(tab));
@@ -58,6 +129,9 @@ for (const [index, tab] of tabs.entries()) {
 	});
 }
 
+image.addEventListener("click", () =>
+	document.querySelector("#enlarge-screenshot").click(),
+);
 const supportDialog = document.querySelector("#support-dialog");
 const supportTitle = document.querySelector("#support-title");
 const supportImage = document.querySelector("#support-image");
@@ -143,35 +217,6 @@ if (
 		{ threshold: 0.45 },
 	);
 	observer.observe(presetCard);
-}
-
-const header = document.querySelector(".site-header");
-const updateHeader = () =>
-	header.classList.toggle("is-scrolled", window.scrollY > 8);
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-if (
-	"IntersectionObserver" in window &&
-	!matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-	const revealObserver = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				if (!entry.isIntersecting) continue;
-				entry.target.classList.add("is-visible");
-				revealObserver.unobserve(entry.target);
-			}
-		},
-		{ rootMargin: "0px 0px -8% 0px" },
-	);
-	for (const element of document.querySelectorAll(
-		"main section:not(.hero) .section-heading, .story-copy, .auto-copy, .story-media, .cut-demo, .assistant-flow, .preset-card, .tour-panel, .capability-grid article, .local-details article, .install-steps, .agent-card",
-	)) {
-		if (element.getBoundingClientRect().top < window.innerHeight) continue;
-		element.classList.add("reveal");
-		revealObserver.observe(element);
-	}
 }
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {

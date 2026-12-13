@@ -34,3 +34,12 @@ Verified on 2026-11-08, macOS / Apple Silicon.
 - SHA-256 matched release checksums: `f844ff63d2a29d3b920d4f452e220146805a3762619f353001a3c497778e2447`.
 - Read-only mount; `codesign --verify --deep --strict`, `spctl` app assessment, `stapler validate` and DMG Gatekeeper assessment passed. Source: Notarized Developer ID.
 - Image unmounted afterward. Existing installation, projects, preferences and Keychain were not replaced or cleared. Download links intentionally follow the latest release; future binaries need their own verification.
+
+## 2026-12-13 · 跨平台官网
+
+- 正式域名 `capwise.qiaomu.ai`。从干净提交 `6dcdeba554fd70b518bbcb01731d90b7a49b8700` 构建。Nginx 静态版本 `42e70dc7e35b`。首页 SHA-256 为 `40f90760e0b0610e2a73fb397ea80a454b177864d7ec013930664d55421dc0ef`。
+- 18:53 UTC 从公网回读 40 个文件，内容与构建结果一致。配乐库仍独立部署，目录返回 54 首曲目。旧首页版本 `18c9e12ab56e` 与旧 CSP 配置均保留。
+- Chrome 检查 320 至 2560 像素的 13 种视口宽度。检查指针动效、暂停、减少动态效果、24 秒视频播放与关闭、键盘切图、弹窗、复制、FAQ、移动导航和离线页。无脚本检查在本地构建执行。未做手机真机验收。
+- 演示链接使用显式事件上报。自动事件脚本会接管链接跳转。在真实脚本响应后检查弹窗仍打开，按 Escape 关闭，播放停止。
+- Umami 站点 `b16b78e3-7c93-49df-8495-078eba543e57`。API 读回 `https://capwise.qiaomu.ai/?qa=capwise-3d-1797187999578` 的页面访问，时间 `2026-12-13T18:53:22.332Z`。
+- 完整读取 Windows 和 Linux 的 `v0.3.27-platform-preview.1`、Intel Mac 的 `v0.3.26-platform-preview.1` 和 Apple Silicon 的 `v0.3.26`。四个安装包的 SHA-256 均匹配 GitHub Release 附件摘要。未安装或重新发布客户端。

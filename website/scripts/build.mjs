@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 官网模板、平台配置、静态资源和 Three.js 场景。
+ * [OUTPUT]: 生成 dist、资源版本与 JSON-LD 的 CSP 哈希。
+ * [POS]: 官网构建入口。下载区与 Agent 清单共用发布数据。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+
 import { createHash } from "node:crypto";
 import {
 	cp,
@@ -9,6 +16,7 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const config = JSON.parse(await readFile(`${root}site.config.json`, "utf8"));
@@ -17,78 +25,61 @@ if (!/^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(config.umamiWebsiteId)) {
 		"A registered Umami website ID is required to build production.",
 	);
 }
-const platformInfo = {
-	"windows-x64": {
-		label: "Windows x64",
-		format: ".exe",
-		asset: "Capwise-Windows-x64-Setup.exe",
-		note: "预览版 · 未做 Windows 代码签名",
-	},
-	"linux-x64": {
-		label: "Linux x64",
-		format: ".deb",
-		asset: "Capwise-linux-x86_64.deb",
-		note: "预览版 · 已在 Ubuntu 24.04 验证",
-	},
-	"mac-intel": {
-		label: "Intel Mac",
-		format: ".dmg",
-		asset: "Capwise-macOS-Intel.dmg",
-		note: "预览版 · Developer ID 签名与 Apple 公证",
-	},
-};
-const preview = config.previewDownloads;
-const platforms = preview?.platforms ?? [];
-if (
-	preview !== undefined &&
-	(!/^v\d+\.\d+\.\d+-platform-preview\.\d+$/.test(preview?.tag ?? "") ||
-		!Array.isArray(preview?.platforms) ||
-		platforms.length === 0 ||
-		new Set(platforms).size !== platforms.length ||
-		platforms.some((key) => !Object.hasOwn(platformInfo, key)))
-) {
-	throw new Error("Invalid Capwise preview release tag or platform list.");
-}
 const releaseBase = "https://github.com/joeseesun/capwise/releases";
-const links = platforms.map((key) => ({
-	...platformInfo[key],
-	key,
-	url: `${releaseBase}/download/${preview.tag}/${platformInfo[key].asset}`,
-}));
-const previewHtml = links.length
-	? `<section class="platform-downloads" id="platform-downloads" aria-labelledby="platform-downloads-title">
-		<h3 id="platform-downloads-title">其他平台预览版</h3>
-		<ul>${links
-			.map(
-				({ label, format, note, key, url }) =>
-					`<li><div><strong>${label}</strong><p>${note}</p></div><a class="button button-secondary button-small" href="${url}" aria-label="下载 ${label} 预览版" data-umami-event="download-${key}">下载 ${format}</a></li>`,
-			)
-			.join("")}</ul>
-		<p><a href="${releaseBase}/tag/${preview.tag}">预览版说明与校验和 ↗</a></p>
-	</section>`
-	: "";
-const sourceHtml = await readFile(`${root}index.html`, "utf8");
-const headingText = [
-	...sourceHtml.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g),
-	...sourceHtml.matchAll(
-		/<div class="flow-request">[\s\S]*?<p>([\s\S]*?)<\/p>/g,
-	),
-]
-	.map((match) => match[1].replace(/<[^>]+>/g, ""))
-	.join("");
-const subsetChars = new Set(
-	await readFile(`${root}public/fonts/noto-serif-sc-900.txt`, "utf8"),
+const platformInfo = {
+	"windows-x64": [
+		"windows",
+		"Windows",
+		"x64 · 安装程序",
+		"Capwise-Windows-x64-Setup.exe",
+	],
+	"mac-arm": ["apple", "macOS", "Apple Silicon · 13.3+", "Capwise.dmg"],
+	"linux-x64": [
+		"linux",
+		"Linux",
+		"x64 · Debian / Ubuntu",
+		"Capwise-linux-x86_64.deb",
+	],
+	"mac-intel": ["apple", "macOS", "Intel", "Capwise-macOS-Intel.dmg"],
+};
+const links = Object.entries(platformInfo).map(
+	([key, [icon, label, arch, asset]]) => {
+		const stable = key === "mac-arm";
+		const tag = stable ? "latest" : config.previewDownloads[key];
+		if (!stable && !/^v\d+\.\d+\.\d+-platform-preview\.\d+$/.test(tag))
+			throw new Error(`Invalid release for ${key}`);
+		const note = stable ? "正式版" : `预览版 · ${tag.split("-")[0]}`;
+		const url = `${releaseBase}/${stable ? "latest/download" : `download/${tag}`}/${asset}`;
+		const release = `${releaseBase}/${stable ? "latest" : `tag/${tag}`}`;
+		const format = asset.slice(asset.lastIndexOf("."));
+		return { key, icon, label, arch, format, note, url, release };
+	},
 );
-const missingGlyphs = [
-	...new Set([...headingText].filter((char) => !/\s/.test(char))),
-].filter((char) => !subsetChars.has(char));
-if (missingGlyphs.length) {
-	throw new Error(
-		`Heading font subset is missing ${missingGlyphs.join("")}; run scripts/subset-fonts.py.`,
-	);
-}
+const downloads = links
+	.map(
+		({ key, icon, label, arch, format, note, url, release }) =>
+			`<li id="${key}"><svg class="platform" aria-hidden="true"><use href="#i-${icon}"></use></svg>
+	<div><strong>${label}</strong><p>${arch}</p></div><a class="release" href="${release}">${note} ↗</a>
+	<a class="button" href="${url}" aria-label="下载 ${label} ${arch} ${note} ${format}" data-umami-event="download-${key}">下载 ${format}</a></li>`,
+	)
+	.join("");
+const sourceHtml = await readFile(`${root}index.html`, "utf8");
+const scene = await build({
+	entryPoints: [`${root}viewfinder.js`],
+	bundle: true,
+	minify: true,
+	format: "esm",
+	target: "es2020",
+	write: false,
+	banner: {
+		js: `/*! ${await readFile(`${root}node_modules/three/LICENSE`, "utf8")} */`,
+	},
+});
+const bundle = scene.outputFiles[0].contents;
 const assetHash = createHash("sha256")
 	.update(sourceHtml)
+	.update(downloads)
+	.update(bundle)
 	.update(JSON.stringify(config));
 for (const path of (
 	await readdir(`${root}public`, { recursive: true })
@@ -101,20 +92,14 @@ const version = assetHash.digest("hex").slice(0, 12);
 await rm(`${root}dist`, { recursive: true, force: true });
 await mkdir(`${root}dist`, { recursive: true });
 await cp(`${root}public`, `${root}dist`, { recursive: true });
-let html = sourceHtml;
-html = html
+await writeFile(`${root}dist/viewfinder.js`, bundle);
+const html = sourceHtml
 	.replaceAll("__UMAMI_ID__", config.umamiWebsiteId)
 	.replaceAll("__ASSET_VERSION__", version)
-	.replace("__PLATFORM_DOWNLOADS__", previewHtml)
+	.replace("__PLATFORM_DOWNLOADS__", downloads)
 	.replace(
-		"__OTHER_PLATFORM_LINK__",
-		links.length ? ' · <a href="#platform-downloads">其他平台</a>' : "",
-	)
-	.replace(
-		"__PLATFORM_FAQ__",
-		links.length
-			? "其他已验证的预览版请见下载区。"
-			: "其他平台的预览版仍在验证中。",
+		'"__DOWNLOAD_URLS__"',
+		JSON.stringify(links.map((link) => link.url)),
 	);
 const jsonld = html.match(
 	/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
@@ -138,22 +123,17 @@ const styles = (await readFile(`${root}public/styles.css`, "utf8")).replace(
 	`$1?v=${version}"`,
 );
 await writeFile(`${root}dist/styles.css`, styles);
-if (links.length) {
-	const llms = (await readFile(`${root}public/llms.txt`, "utf8")).replace(
-		"不要承诺 Intel、Windows、Linux 已提供本项目验证的发布包；也不要承诺模型在所有语言或超长工程上完全准确。",
-		"预览版有独立的平台安装包；上述 Apple Silicon 安装指引只适用于正式 Mac 版。",
-	);
-	await writeFile(
-		`${root}dist/llms.txt`,
-		llms +
-			"\n## 其他平台预览版\n\n" +
-			links
-				.map(({ label, note, url }) => `- ${label}（${note}）：${url}`)
-				.join("\n") +
-			"\n",
-	);
-}
-
+const llms = (await readFile(`${root}public/llms.txt`, "utf8")).replace(
+	"__DOWNLOADS__",
+	links
+		.map(({ label, arch, note, url }) => `- ${label} ${arch}（${note}） ${url}`)
+		.join("\n"),
+);
+await writeFile(`${root}dist/llms.txt`, llms);
+const manifest = (
+	await readFile(`${root}public/site.webmanifest`, "utf8")
+).replaceAll("__ASSET_VERSION__", version);
+await writeFile(`${root}dist/site.webmanifest`, manifest);
 for (const match of html.matchAll(/(?:src|href)="(\/[^"?#]*)/g)) {
 	const path = match[1];
 	if (path === "/" || path === "/music/") continue;
