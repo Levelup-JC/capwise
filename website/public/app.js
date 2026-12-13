@@ -47,6 +47,7 @@ document.querySelector("#watch").addEventListener("click", (e) => {
 	if (e.ctrlKey || e.metaKey || e.shiftKey) return;
 	e.preventDefault();
 	demo.showModal();
+	window.umami?.track("watch-demo");
 	video.play().catch(() => {
 		video.controls = true;
 	});
