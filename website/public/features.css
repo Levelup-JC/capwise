@@ -16,13 +16,6 @@ h2 {
 h3 {
 	font-size: 21px;
 }
-.eyebrow {
-	font-size: 14px;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	margin-bottom: 18px;
-	color: #ff6868;
-}
 .auto-section,
 .story,
 .download-section,
@@ -47,8 +40,8 @@ h3 {
 .story:nth-of-type(even) {
 	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 }
-.story-copy > p:not(.eyebrow),
-.auto-copy > p:not(.eyebrow),
+.story-copy > p,
+.auto-copy > p,
 .download-section p,
 .faq-list p,
 .capability-grid p,

@@ -18,12 +18,12 @@ npm run build
 
 ## 图片与演示工程
 
-- 经典取景图标使用客户端 `assets/images/app-icon.png`。静帧和分享卡来自首页 Three.js 场景。内置形象来自 `crates/recording/src/avatar/art`。
+- 经典取景图标使用客户端 `assets/images/app-icon.png`。分享卡使用同一图标和字幕工作台截图。内置形象来自 `crates/recording/src/avatar/art`。
 - Windows、Apple、Linux 标志取自 Simple Icons 11（CC0）。品牌归各自权利人所有。Three.js 的 MIT 声明包含在构建产物中。
 
-- `tracks`、`subs`、`trim`、`grading`、`helper` 和 `deliver` 来自 macOS 版灵录 0.3.26。使用隔离配置打开公开的 `Studio.cap`，仅截取该窗口。功能区用 CSS 取景。全图与 GitHub README 共用同一批 WebP。
-- 下载包包含首页与配乐库操作录屏、7 条人工定时的中英字幕、4 段手动缩放和独立音乐。试听操作只演示界面，背景音乐为原工程的 `creative-flow.mp3`。正文中的画面章节与工程时间一致。
-- 用安装版 `cap-cli project validate` 校验解压后的工程。用 `cap-cli export` 导出 24 秒成片，保留源画幅 1728 × 1080、30 fps。用 FFmpeg 将索引移到文件头，`result.webp` 取自第 5 秒。
+- `multitrack`、`bilingual`、`focus`、`fillers`、`cut`、`framing`、`helper` 和 `export` 来自 macOS 版灵录 0.3.26。隔离配置只打开演示工程。工作台用 `workspace.mp4` 回放真实窗口，静帧和 README 共用 WebP。
+- `Studio.cap` 录制动态壁纸调节过程。按演示操作重建点击和拖动轨迹，由灵录生成 4 段自动缩放。7 条中英字幕与字级时间为人工编写。音轨只含原工程配乐 `creative-flow.mp3`。
+- 用安装版 `cap-cli project validate` 校验工程。导出双语 `lesson.srt` 和 1920 × 1080、30 fps、24 秒的成片。用 FFmpeg 将索引移到文件头。`sample.webp` 为成片预览。
 - 截图只进行局部裁切、等比缩放和 WebP 压缩，没有重绘应用控件。
 - 图标来自项目已有资源与 Lucide，许可见 `LUCIDE-LICENSE`。打赏和公众号二维码来自维护者提供的个人资料资源。
 

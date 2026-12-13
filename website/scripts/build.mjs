@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 官网模板、平台配置、静态资源和 Three.js 场景。
+ * [INPUT]: 官网模板、平台配置、静态资源和 Three.js 页尾粒子字。
  * [OUTPUT]: 生成 dist、资源版本与 JSON-LD 的 CSP 哈希。
  * [POS]: 官网构建入口。下载区与 Agent 清单共用发布数据。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -65,7 +65,7 @@ const downloads = links
 	.join("");
 const sourceHtml = await readFile(`${root}index.html`, "utf8");
 const scene = await build({
-	entryPoints: [`${root}viewfinder.js`],
+	entryPoints: [`${root}letters.js`],
 	bundle: true,
 	minify: true,
 	format: "esm",
@@ -92,7 +92,7 @@ const version = assetHash.digest("hex").slice(0, 12);
 await rm(`${root}dist`, { recursive: true, force: true });
 await mkdir(`${root}dist`, { recursive: true });
 await cp(`${root}public`, `${root}dist`, { recursive: true });
-await writeFile(`${root}dist/viewfinder.js`, bundle);
+await writeFile(`${root}dist/letters.js`, bundle);
 const html = sourceHtml
 	.replaceAll("__UMAMI_ID__", config.umamiWebsiteId)
 	.replaceAll("__ASSET_VERSION__", version)

@@ -1,10 +1,10 @@
-[![灵录 Capwise · 录下来，讲清楚。Windows、macOS 和 Linux 的免费开源录屏与剪辑工作台](website/public/assets/social-card.png)](https://capwise.qiaomu.ai/)
+[![灵录 Capwise · 录屏结束，剪辑已经开始。Windows、macOS 和 Linux 的免费开源录屏与剪辑工作台](website/public/assets/social-card.png)](https://capwise.qiaomu.ai/)
 
 # 灵录 Capwise
 
-**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=studio-1213) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
+**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=edits-1213) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
 
-录屏或导入视频，跟着画面配音，生成双语字幕，再像改文档一样剪掉说错的句子。灵录把这些步骤放在同一个本地工程里，适合做产品演示、软件教程和课程讲解。基础录制、编辑与导出免费，无需注册。
+录教程时，灵录跟着鼠标点击放大操作区域。配置好模型与录后预设，停止录制就能自动听写、校对、隐藏字幕里的口水词并翻译成双语字幕。按文字剪掉说错的片段，再用 CLI 批量导出整套课程。基础录制、编辑与导出免费，无需注册。
 
 ## 下载
 
@@ -17,16 +17,16 @@
 
 预览版的功能和稳定性因平台而异。Windows 安装程序可能未签名。请核对对应发布页的附件名称与 SHA-256，保留系统安全检查。更多版本见 [Releases](https://github.com/joeseesun/capwise/releases)。
 
-![灵录编辑器，展示演示工程、双语字幕、配乐与多轨时间线](website/public/assets/tracks.webp)
+![灵录编辑器，展示演示工程、双语字幕、配乐与多轨时间线](website/public/assets/multitrack.webp)
 
-本文截图取自 macOS 版灵录，其他系统的界面和可用功能有差异。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213)，可以直接试剪。
+本文截图取自 macOS 版灵录，其他系统的界面和可用功能有差异。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213)，可以直接试剪。
 
 ## 录完之后，少折腾几步
 
 - **操作太细，看不清？** 自动缩放、光标效果与标注，把注意力带到重点。
-- **字幕太长，改不动？** 在文字列表里校对、查找替换，再翻译成双语字幕。
+- **说了太多「嗯」「呃」？** 保留原声，只隐藏字幕里的口水词。也能检查建议，一次剪掉对应的声音和画面。
 - **画面做好了，还得换工具？** 文字、贴纸、配乐、配音和片头封面继续在同一工程里加工。
-- **不知道从哪调参数？** 告诉助手你想改什么，审阅后应用；也能直接操作画面。
+- **想一次导出多节课？** 用 [CLI](#命令行批量导出) 校验工程、提取双语 SRT、批量渲染 MP4。
 
 ## 你可以用它做什么
 
@@ -66,23 +66,45 @@ AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内
 
 ### 用虚拟形象讲解
 
-在摄像头工具栏选择虚拟形象，脸部追踪在本机运行。打开「设置 → 虚拟形象」切换内置角色、导入立绘或头像包，也可以通过内置 CLI 的 `cap avatar` 命令组查看规格、导入和切换形象。具体支持情况取决于平台和版本。
+在摄像头工具栏选择虚拟形象，脸部追踪在本机运行。打开「设置 → 虚拟形象」切换内置角色、导入立绘或头像包，也可以通过内置 CLI 的 `cap-cli avatar` 命令组查看规格、导入和切换形象。具体支持情况取决于平台和版本。
 
 ## 跟着真实录屏试剪
 
-[下载「给教程配乐」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=studio-1213)
+[下载「教程试剪」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=edits-1213)
 
-解压后在灵录里打开 `Studio.cap`。这段录屏从拆解首页镜头开始，接着进入配乐库，搜索并试听钢琴曲。时间线上有 7 条手写双语字幕、4 段手动缩放和一条带淡入淡出的配乐。无需配置模型就能修改译文、移动缩放区间并导出。
+解压后在灵录里打开 `Studio.cap`。录屏演示如何调节动态壁纸。7 条中英字幕和字级时间由人工编写，音轨只有配乐。试剪无需调用模型。
+
+1. [看自动缩放](https://capwise.qiaomu.ai/?view=zoom#tour)。灵录根据演示操作轨迹生成 4 段缩放。选中片段就能调整时间和倍率。
+2. [对比清理前后](https://capwise.qiaomu.ai/?view=clean#tour)。打开「按文字剪辑视频」，检查 3 处口水词建议。全部应用后，时间线从 24 秒缩短到 21.53 秒。
+3. [看双语字幕](https://capwise.qiaomu.ai/?view=captions#tour)。调整原文和译文的样式，或[下载双语 SRT](https://capwise.qiaomu.ai/downloads/lesson.srt)。
+
+## 命令行批量导出
+
+下面的命令使用 macOS 安装版内置的 CLI。在示例解压目录运行，先确认输出文件名可用。带 `--json` 的检查结果可交给脚本或 Agent 读取。
+
+```bash
+cli=/Applications/Capwise.app/Contents/MacOS/cap-cli
+"$cli" --json project validate Studio.cap
+"$cli" project captions export Studio.cap --display-mode bilingual --output lesson.srt
+"$cli" export Studio.cap -o lesson.mp4 --fps 30 --resolution 1920x1080 --quality web
+```
+
+将另一份工程命名为 `Second.cap`，放在同一目录。传入多个工程时，`-o` 指向输出目录。
+
+```bash
+mkdir videos
+"$cli" export Studio.cap Second.cap -o videos --fps 30 --resolution 1920x1080 --quality web --force-ffmpeg-decoder
+```
 
 ## 看看实际工作区
 
 ### 字幕与文字剪辑
 
-![字幕内容与双语预览](website/public/assets/subs.webp)
+![字幕内容与双语预览](website/public/assets/bilingual.webp)
 
 「内容 / 翻译 / 样式」分开操作。原文与译文字体、颜色、描边和阴影独立设置；翻译可选择常见语言，也支持自定义。审阅后导出视频或单独导出 SRT / VTT。
 
-![在按文字剪辑面板中选中原文](website/public/assets/trim.webp)
+![在按文字剪辑面板中选中原文](website/public/assets/fillers.webp)
 
 普通字幕删除只修改文字；明确进入「按文字剪辑视频」，才会剪掉对应的音视频。两种操作的结果不同，应用前请检查范围。
 
@@ -94,7 +116,7 @@ AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内
 
 ### 画面、素材与提词器
 
-![画面面板中的颜色、边距与圆角](website/public/assets/grading.webp)
+![画面面板中的颜色、边距与圆角](website/public/assets/framing.webp)
 
 素材集中管理，常用内容跨项目复用。文字支持标题、字幕条、标签、高亮等样式，以及独立入场、持续和退场动效。提词器支持写稿和读稿，录制时不用来回找稿子。
 
@@ -202,14 +224,15 @@ cargo build --bin cap-gpui
 - **macOS** · Choose the stable Apple Silicon release (macOS 13.3+) or the Intel preview. Open the DMG and drag Capwise to Applications. On Apple Silicon you can also use `brew install --cask joeseesun/tap/capwise`.
 - **Linux x64** · Open the preview .deb in your Debian or Ubuntu package installer.
 
-Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=studio-1213) without configuring an AI provider. The screenshots above show the macOS editor. The project includes a screen recording of the music library, seven bilingual captions, four zooms and a music track.
+Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213) without configuring an AI provider. The screenshots above show the macOS editor. The project contains a wallpaper tutorial, seven manually timed bilingual captions, four automatic zooms and a music track. Review and apply three filler-word cuts to shorten the timeline from 24 to 21.53 seconds.
 
 Core recording and editing do not require a cloud account. Optional AI features use your own model providers or installed ACP agents. Configure speech recognition, text generation, and image generation separately in Settings → AI Models.
 
 ### Highlights
 
 - Record a screen, window or region, or annotate a screenshot. Present with a camera or a 2.5D avatar with on-device face tracking and lip sync.
-- Automate captions, voice enhancement and playback speed after recording. Review pauses and remove speech by editing the transcript.
+- Zoom into clicks automatically. Configure a model and a preset to transcribe, proofread and translate captions after recording. Hide filler words in captions or review cuts in the transcript.
+- Use the [CLI](https://capwise.qiaomu.ai/#cli) to validate projects, extract bilingual SRT files and batch export MP4 videos.
 - Record narration in sync with playback, browse the [music library](https://capwise.qiaomu.ai/music/), animate overlays with keyframes, mask private details and export platform-specific covers.
 - Native Rust + GPUI editor with timeline markers, 3D shots, keystroke overlays and MP4, GIF, SRT and VTT export.
 - Separate content, translation, and style workspaces; independent original/translated subtitle styling.
