@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 工作台、真实截图与片尾动画。
- * [OUTPUT]: 定义完整截图、灯箱、试剪对比与工作台控件。
+ * [OUTPUT]: 定义完整截图、灯箱、逐句试听与工作台控件。
  * [POS]: 最后一层视觉增强。停用动效时保留内容。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -74,6 +74,44 @@
 .compare {
 	flex-wrap: wrap;
 	gap: 10px;
+}
+.cut-lines {
+	margin: 20px 0 25px;
+	border-block: 1px solid var(--line);
+}
+.cut-lines a {
+	display: flex;
+	align-items: center;
+	padding: 12px 4px;
+	gap: clamp(8px, 1vw, 14px);
+	font-size: clamp(14px, 1.28vw, 18px);
+}
+.cut-lines a + a {
+	border-top: 1px solid var(--line);
+}
+.cut-lines svg {
+	width: 14px;
+	height: 14px;
+	color: #bcc8ff;
+	fill: currentColor;
+	flex: none;
+}
+.cut-lines time {
+	font:
+		12px ui-monospace,
+		monospace;
+	color: #a5abc1;
+}
+.cut-lines del {
+	color: #b1b1c3;
+	text-decoration: line-through 2px #cfd4ff;
+}
+.cut-lines a:is(:hover, :focus-visible) {
+	background: #b2bfff0d;
+	outline-color: #b2bfff;
+}
+.cut-lines a:is(:hover, :focus-visible) svg {
+	color: #fff;
 }
 .compare a {
 	border: 1px solid #ffffff32;
