@@ -6,7 +6,7 @@
 - `site.config.json` 保存 Umami ID 与各平台的预览标签。
 - `scripts/build.mjs` 根据平台配置生成下载入口、结构化数据和 Agent 清单。构建时计算 CSP 与资源版本。
 - `letters.js` 将文字采样为 Three.js 粒子。片尾时间轴控制形变。
-- `public/app.js` 连接实机回放、截图灯箱、剪前剪后视频与章节。同步片尾时间。提供 CLI 示例和复制操作。
+- `public/app.js` 连接实机回放、截图灯箱、口水词逐句试听和剪前剪后视频。同步片尾时间。提供 CLI 示例和复制操作。
 - `public/styles.css` 定义基础样式、首屏和图库。`public/features.css` 定义功能、下载和页脚。
 - `public/showcase.css` 定义实录控件、整窗图、灯箱、命令行面板和片尾。
 - `public/assets/` 提供应用图标、窗口实录、截图、内置形象和分享卡。

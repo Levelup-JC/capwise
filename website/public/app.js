@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 首页 DOM、媒体查询和可选的 3D 模块。
- * [OUTPUT]: 连接导航、章节跳转、实机回放、试剪对比、灯箱、片尾动画和 CLI 命令复制。
+ * [OUTPUT]: 连接导航、逐句试听和章节跳转、实机回放、试剪对比、灯箱、片尾动画和 CLI 命令复制。
  * [POS]: 官网交互入口。静态下载不依赖此文件。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -76,11 +76,11 @@ const tours = {
 		detail: "zoom-detail",
 	},
 	clean: {
-		image: "fillers",
+		image: "cut",
 		description:
-			"找到「嗯、呃、啊」3 处口水词。确认剪掉后，原片能缩短 2.83 秒。",
-		alt: "高亮三处口水词的实机清理面板",
-		action: "看清理结果",
+			"「嗯、呃、啊」已划掉，画面和声音从 24 秒一起缩短到 21.17 秒。",
+		alt: "清理后的转写稿用删除线标出「嗯、呃、啊」，时间线同步缩短",
+		action: "看剪前原稿",
 	},
 	editor: {
 		image: "multitrack",
@@ -205,11 +205,11 @@ action.addEventListener("click", () => {
 	const changed = action.getAttribute("aria-pressed") !== "true";
 	action.setAttribute("aria-pressed", String(changed));
 	if (id === "clean") {
-		image.src = `/assets/${changed ? "cut" : "fillers"}.webp${assetTag}`;
-		image.alt = changed ? "应用清理建议后，灵录时间线自动收紧" : tour.alt;
-		action.textContent = changed ? "对比原片" : tour.action;
+		image.src = `/assets/${changed ? "fillers" : tour.image}.webp${assetTag}`;
+		image.alt = changed ? "清理前，灵录用黄色高亮三处口水词" : tour.alt;
+		action.textContent = changed ? "看剪后效果" : tour.action;
 		description.textContent = changed
-			? "24 秒 → 21.17 秒。画面、字幕、配乐和缩放一起对齐。"
+			? "原片 24 秒，黄色高亮的是建议剪掉的三处口水词。"
 			: tour.description;
 	} else {
 		image.classList.toggle(tour.detail, changed);
@@ -305,9 +305,12 @@ large.addEventListener("click", (e) =>
 		e.offsetY / large.height,
 	),
 );
-zoom.addEventListener("click", () =>
-	magnify(!viewer.classList.contains("magnified")),
-);
+zoom.addEventListener("click", () => {
+	// 剪后图的三处删除线位于右侧转写区。
+	const enabled = !viewer.classList.contains("magnified");
+	if (large.src.includes("/cut.webp")) magnify(enabled, 0.706, 0.33);
+	else magnify(enabled);
+});
 document.querySelector("#enlarge-screenshot").addEventListener("click", () => {
 	inspect(image);
 });

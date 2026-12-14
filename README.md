@@ -1,4 +1,4 @@
-[![灵录 Capwise · 录屏结束，剪辑已经开始。Windows、macOS 和 Linux 的免费开源录屏与剪辑工作台](website/public/assets/social-card.png)](https://capwise.qiaomu.ai/)
+[![灵录 Capwise · 录屏结束，剪辑自动搞定。Windows、macOS 和 Linux 的免费开源录屏与剪辑工作台](website/public/assets/social-card.png)](https://capwise.qiaomu.ai/)
 
 # 灵录 Capwise
 
@@ -104,7 +104,9 @@ mkdir videos
 
 「内容 / 翻译 / 样式」分开操作。原文与译文字体、颜色、描边和阴影独立设置；翻译可选择常见语言，也支持自定义。审阅后导出视频或单独导出 SRT / VTT。
 
-![在按文字剪辑面板中选中原文](website/public/assets/fillers.webp)
+![剪辑后，「嗯、呃、啊」被划掉，时间线同步缩短](website/public/assets/cut.webp)
+
+[听原句并对比剪辑效果](https://capwise.qiaomu.ai/#editing) · ~~嗯，~~先试试暖色调。~~呃，~~再换成冰蓝色。~~啊，~~向右拖动，加快流速。
 
 普通字幕删除只修改文字；明确进入「按文字剪辑视频」，才会剪掉对应的音视频。两种操作的结果不同，应用前请检查范围。
 

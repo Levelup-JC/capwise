@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
  [INPUT]: 构建脚本填入各平台安装包、统计 ID 与缓存版本。
- [OUTPUT]: 提供整窗截图、配音对比、交互工作台与四个下载入口。
+ [OUTPUT]: 提供整窗截图、口水词逐句试听、交互工作台与四个下载入口。
  [POS]: 官网首页。核心内容独立于交互脚本和 WebGL。
  [PROTOCOL]: Update this header on change, then check AGENTS.md
 -->
@@ -19,13 +19,13 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="zh_CN" />
 		<meta property="og:site_name" content="灵录 Capwise" />
-		<meta property="og:title" content="灵录 Capwise · 免费开源的跨平台录屏与视频剪辑工具" />
+		<meta property="og:title" content="灵录 Capwise · 录屏结束，剪辑自动搞定" />
 		<meta property="og:description" content="自动缩放、清理口水词、录后双语字幕和 CLI 批量导出。免费开源，项目保存在本机。" />
 		<meta property="og:url" content="https://capwise.qiaomu.ai/" />
 		<meta property="og:image" content="https://capwise.qiaomu.ai/assets/social-card.png?v=__ASSET_VERSION__" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@vista8" />
-		<meta name="twitter:title" content="灵录 Capwise · 免费开源的跨平台录屏与视频剪辑工具" />
+		<meta name="twitter:title" content="灵录 Capwise · 录屏结束，剪辑自动搞定" />
 		<meta name="twitter:description" content="自动缩放、清理口水词、录后双语字幕和 CLI 批量导出。" />
 		<meta name="twitter:image" content="https://capwise.qiaomu.ai/assets/social-card.png?v=__ASSET_VERSION__" />
 		<link rel="icon" href="/assets/app-icon.png?v=__ASSET_VERSION__" type="image/png" />
@@ -80,7 +80,7 @@
 		<main id="main">
 			<section class="hero section-wrap">
 				<div class="hero-copy">
-					<h1>录屏结束，<br />剪辑已经开始</h1>
+					<h1>录屏结束，<br />剪辑自动搞定</h1>
 					<p class="lead">灵录自动缩放、清理口水词、生成双语字幕。<br />免费开源，支持命令行批量导出。</p>
 					<div class="hero-buttons">
 						<a class="button" href="#download"
@@ -244,15 +244,19 @@
 			</section>
 			<section class="story reverse section-wrap" id="editing">
 				<div class="story-copy">
-					<h2>「嗯、呃、啊」<br />一听就知道差别。</h2>
-					<p>
-						录后 AI 校对能隐藏字幕里多余的「嗯、呃、啊」，保留原声。想让讲解更紧凑？打开「按文字剪辑视频」，确认建议后，一次剪掉对应的声音和画面。
-					</p>
-					<ul class="check-list">
-						<li>说错整句，选中文字就能剪掉那一段</li>
-						<li>按时长筛出停顿，统一缩短</li>
-						<li>拆分、转场、变速，保持原声音高</li>
-					</ul>
+					<h2>划掉口水词，<br />声画一起剪。</h2>
+					<p>在「按文字剪辑视频」里选中一句话，或确认清理建议，就能剪掉对应的声音和画面。只想改字幕？用 AI 校对隐藏口水词，保留原声。</p>
+					<div class="cut-lines" role="group" aria-label="从原片中试听三处划掉的口水词">
+						<a data-seek="3.5" href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__#t=3.5" aria-label="听原句，嗯，先试试暖色调。"
+							><svg aria-hidden="true"><use href="#i-play"></use></svg><time>00:03.5</time><span><del>嗯，</del>先试试暖色调。</span></a
+						>
+						<a data-seek="6.6" href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__#t=6.6" aria-label="听原句，呃，再换成冰蓝色。"
+							><svg aria-hidden="true"><use href="#i-play"></use></svg><time>00:06.6</time><span><del>呃，</del>再换成冰蓝色。</span></a
+						>
+						<a data-seek="12.3" href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__#t=12.3" aria-label="听原句，啊，向右拖动，加快流速。"
+							><svg aria-hidden="true"><use href="#i-play"></use></svg><time>00:12.3</time><span><del>啊，</del>向右拖动，加快流速。</span></a
+						>
+					</div>
 					<div class="compare" aria-label="对比口水词清理效果">
 						<a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__" data-seek="0"
 							><svg aria-hidden="true"><use href="#i-play"></use></svg>原片 <time>24 s</time></a
@@ -262,15 +266,15 @@
 						>
 					</div>
 				</div>
-				<a class="story-media" href="/assets/fillers.webp?v=__ASSET_VERSION__" aria-label="放大查看按文字剪辑实机截图">
+				<a class="story-media" href="/assets/cut.webp?v=__ASSET_VERSION__" aria-label="放大查看按文字剪辑实机截图">
 					<img
-						src="/assets/fillers.webp?v=__ASSET_VERSION__"
+						src="/assets/cut.webp?v=__ASSET_VERSION__"
 						width="2400"
 						height="1506"
 						loading="lazy"
-						alt="灵录编辑器，按文字剪辑面板高亮口水词"
+						alt="灵录剪后实机截图，转写稿中的「嗯、呃、啊」已划掉，时间线对应剪成四段"
 					/>
-					<span>按文字剪辑</span>
+					<span>按文字剪辑 · 已剪掉 3 处</span>
 				</a>
 			</section>
 			<section class="story section-wrap" id="captions">
@@ -429,7 +433,7 @@ cli=/Applications/Capwise.app/Contents/MacOS/cap-cli
 					<article>
 						<svg aria-hidden="true"><use href="#i-scissors"></use></svg>
 						<h3>多轨时间线</h3>
-						<p>录制或回放时添加标记，按标记拆分片段。拖动片段调换顺序，缩略导航条帮你快速定位。</p>
+						<p>录制或回放时添加标记，按标记拆分片段或按时长缩短停顿。用缩略导航条定位，拖动片段调序、加转场或变速。</p>
 					</article>
 					<article>
 						<svg aria-hidden="true"><use href="#i-mic"></use></svg>
