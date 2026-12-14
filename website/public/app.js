@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 首页 DOM、媒体查询和可选的 3D 模块。
- * [OUTPUT]: 连接导航、章节跳转、实机回放、截图放大、片尾动画和 CLI 命令复制。
+ * [OUTPUT]: 连接导航、章节跳转、实机回放、试剪对比、灯箱、片尾动画和 CLI 命令复制。
  * [POS]: 官网交互入口。静态下载不依赖此文件。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -31,7 +31,11 @@ document.addEventListener("keydown", (e) => {
 });
 const demo = document.querySelector("#demo");
 const video = demo.querySelector("video");
-function playDemo(at = 0) {
+const original = video.src;
+function playDemo(at = 0, source = original) {
+	if (video.src !== source) video.src = source;
+	document.querySelector("#open-video").href = source;
+
 	demo.showModal();
 	video.currentTime = at;
 	window.umami?.track("watch-demo");
@@ -39,11 +43,16 @@ function playDemo(at = 0) {
 		video.controls = true;
 	});
 }
-for (const link of document.querySelectorAll("#watch,[data-seek]")) {
+for (const link of document.querySelectorAll(
+	"#watch,[data-seek],[data-clean]",
+)) {
 	link.addEventListener("click", (event) => {
 		if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 		event.preventDefault();
-		playDemo(Number(link.dataset.seek ?? 0));
+		playDemo(
+			Number(link.dataset.seek ?? 0),
+			link.hasAttribute("data-clean") ? link.href : original,
+		);
 	});
 }
 demo.addEventListener("close", () => {
@@ -68,7 +77,8 @@ const tours = {
 	},
 	clean: {
 		image: "fillers",
-		description: "灵录找到了 3 处口水词。确认剪掉后，原片能缩短 2.47 秒。",
+		description:
+			"找到「嗯、呃、啊」3 处口水词。确认剪掉后，原片能缩短 2.83 秒。",
 		alt: "高亮三处口水词的实机清理面板",
 		action: "看清理结果",
 	},
@@ -91,6 +101,7 @@ const tours = {
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const tabs = [...document.querySelectorAll("[data-tour]")];
 const image = document.querySelector("#tour-image");
+const assetTag = new URL(image.src).search;
 const action = document.querySelector("#tour-action");
 const description = document.querySelector("#tour-description");
 const panel = document.querySelector("#tour-panel");
@@ -171,7 +182,7 @@ function selectTour(tab, update = true) {
 			{ duration: 320, easing: "ease-out" },
 		);
 	image.className = "";
-	image.src = `/assets/${tour.image}.webp`;
+	image.src = `/assets/${tour.image}.webp${assetTag}`;
 	image.alt = tour.alt;
 	action.textContent = tour.action;
 	action.hidden = false;
@@ -194,11 +205,11 @@ action.addEventListener("click", () => {
 	const changed = action.getAttribute("aria-pressed") !== "true";
 	action.setAttribute("aria-pressed", String(changed));
 	if (id === "clean") {
-		image.src = changed ? "/assets/cut.webp" : "/assets/fillers.webp";
+		image.src = `/assets/${changed ? "cut" : "fillers"}.webp${assetTag}`;
 		image.alt = changed ? "应用清理建议后，灵录时间线自动收紧" : tour.alt;
 		action.textContent = changed ? "对比原片" : tour.action;
 		description.textContent = changed
-			? "24 秒 → 21.53 秒。画面、字幕、配乐和缩放一起对齐。"
+			? "24 秒 → 21.17 秒。画面、字幕、配乐和缩放一起对齐。"
 			: tour.description;
 	} else {
 		image.classList.toggle(tour.detail, changed);
@@ -260,12 +271,33 @@ function magnify(enabled, x = 0.5, y = 0.5) {
 	area.scrollLeft = area.scrollWidth * x - area.clientWidth / 2;
 	area.scrollTop = area.scrollHeight * y - area.clientHeight / 2;
 }
+const gallery = [...document.querySelectorAll(".story-media img")];
+const previous = document.querySelector("#previous-image");
+const nextImage = document.querySelector("#next-image");
+let currentImage = -1;
 function inspect(source) {
+	currentImage = gallery.indexOf(source);
+	previous.hidden = nextImage.hidden = currentImage < 0;
+	document.querySelector("#image-name").textContent =
+		currentImage < 0 ? "工作台" : source.nextElementSibling.textContent;
 	large.src = source.src;
 	large.alt = source.alt;
-	viewer.showModal();
+	if (!viewer.open) viewer.showModal();
 	magnify(false);
 }
+function stepImage(delta) {
+	if (currentImage >= 0)
+		inspect(gallery[(currentImage + delta + gallery.length) % gallery.length]);
+}
+previous.addEventListener("click", () => stepImage(-1));
+nextImage.addEventListener("click", () => stepImage(1));
+viewer.addEventListener("keydown", (event) => {
+	if (currentImage < 0 || viewer.classList.contains("magnified")) return;
+	if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+		event.preventDefault();
+		stepImage(event.key === "ArrowLeft" ? -1 : 1);
+	}
+});
 large.addEventListener("click", (e) =>
 	magnify(
 		!viewer.classList.contains("magnified"),

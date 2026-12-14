@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
  [INPUT]: 构建脚本填入各平台安装包、统计 ID 与缓存版本。
- [OUTPUT]: 提供实机图、成片章节、交互工作台与四个下载入口。
+ [OUTPUT]: 提供整窗截图、配音对比、交互工作台与四个下载入口。
  [POS]: 官网首页。核心内容独立于交互脚本和 WebGL。
  [PROTOCOL]: Update this header on change, then check AGENTS.md
 -->
@@ -31,7 +31,7 @@
 		<link rel="icon" href="/assets/app-icon.png?v=__ASSET_VERSION__" type="image/png" />
 		<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=__ASSET_VERSION__" />
 		<link rel="manifest" href="/site.webmanifest?v=__ASSET_VERSION__" />
-		<link rel="preload" href="/assets/bilingual.webp" as="image" />
+		<link rel="preload" href="/assets/bilingual.webp?v=__ASSET_VERSION__" as="image" />
 		<link rel="stylesheet" href="/styles.css?v=__ASSET_VERSION__" />
 		<link rel="stylesheet" href="/features.css?v=__ASSET_VERSION__" />
 		<link rel="stylesheet" href="/showcase.css?v=__ASSET_VERSION__" />
@@ -123,7 +123,7 @@
 					<div class="tour-stage">
 						<img
 							id="tour-image"
-							src="/assets/bilingual.webp"
+							src="/assets/bilingual.webp?v=__ASSET_VERSION__"
 							fetchpriority="high"
 							width="2400"
 							height="1506"
@@ -152,7 +152,7 @@
 					</div>
 				</div>
 				<div class="samples">
-					<span>macOS 实机录屏与截图 · 示例字幕为人工编写，AI 翻译需配置模型</span>
+					<span>macOS 实机录屏与截图 · 豆包男声配音 · 示例译文为人工编写</span>
 					<a href="/downloads/capwise-demo.zip?v=__ASSET_VERSION__">下载可编辑演示工程 ↓</a
 					><a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__">查看 24 秒成片 ↗</a>
 				</div>
@@ -225,9 +225,15 @@
 					</ul>
 				</div>
 				<div class="grading">
-					<a class="story-media" href="/assets/framing.webp" aria-label="放大查看画面设置实机截图">
-						<img src="/assets/framing.webp" width="2400" height="1506" loading="lazy" alt="灵录编辑器，画面面板里的背景颜色、边距和圆角" />
-						<span>画面设置 · 查看全图 ↗</span>
+					<a class="story-media" href="/assets/framing.webp?v=__ASSET_VERSION__" aria-label="放大查看画面设置实机截图">
+						<img
+							src="/assets/framing.webp?v=__ASSET_VERSION__"
+							width="2400"
+							height="1506"
+							loading="lazy"
+							alt="灵录编辑器，画面面板里的背景颜色、边距和圆角"
+						/>
+						<span>画面设置</span>
 					</a>
 					<div class="chapters" aria-label="播放成片片段">
 						<a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__#t=3.5" data-seek="3.5"><time>00:03.5</time>点击放大</a>
@@ -238,19 +244,33 @@
 			</section>
 			<section class="story reverse section-wrap" id="editing">
 				<div class="story-copy">
-					<h2>说了几次「嗯」？<br />灵录帮你找。</h2>
+					<h2>「嗯、呃、啊」<br />一听就知道差别。</h2>
 					<p>
-						录后 AI 校对可以自动隐藏字幕里的「嗯」「呃」，保留原声。要把声音也剪掉，打开「按文字剪辑视频」查看建议，确认后一次剪掉对应画面和声音。
+						录后 AI 校对能隐藏字幕里多余的「嗯、呃、啊」，保留原声。想让讲解更紧凑？打开「按文字剪辑视频」，确认建议后，一次剪掉对应的声音和画面。
 					</p>
 					<ul class="check-list">
 						<li>说错整句，选中文字就能剪掉那一段</li>
 						<li>按时长筛出停顿，统一缩短</li>
 						<li>拆分、转场、变速，保持原声音高</li>
 					</ul>
+					<div class="compare" aria-label="对比口水词清理效果">
+						<a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__" data-seek="0"
+							><svg aria-hidden="true"><use href="#i-play"></use></svg>原片 <time>24 s</time></a
+						>
+						<a href="/downloads/clean.mp4?v=__ASSET_VERSION__" data-clean
+							><svg aria-hidden="true"><use href="#i-play"></use></svg>剪掉 3 处 <time>21.2 s</time></a
+						>
+					</div>
 				</div>
-				<a class="story-media" href="/assets/fillers.webp" aria-label="放大查看按文字剪辑实机截图">
-					<img src="/assets/fillers.webp" width="2400" height="1506" loading="lazy" alt="灵录编辑器，按文字剪辑面板高亮口水词" />
-					<span>按文字剪辑 · 查看全图 ↗</span>
+				<a class="story-media" href="/assets/fillers.webp?v=__ASSET_VERSION__" aria-label="放大查看按文字剪辑实机截图">
+					<img
+						src="/assets/fillers.webp?v=__ASSET_VERSION__"
+						width="2400"
+						height="1506"
+						loading="lazy"
+						alt="灵录编辑器，按文字剪辑面板高亮口水词"
+					/>
+					<span>按文字剪辑</span>
 				</a>
 			</section>
 			<section class="story section-wrap" id="captions">
@@ -268,9 +288,15 @@
 					</ul>
 					<a class="text-link" href="https://github.com/joeseesun/capwise#字幕与文字剪辑">了解字幕工作流 <span aria-hidden="true">↗</span></a>
 				</div>
-				<a class="story-media" href="/assets/bilingual.webp" aria-label="放大查看字幕工作台实机截图">
-					<img src="/assets/bilingual.webp" width="2400" height="1506" loading="lazy" alt="灵录编辑器，字幕内容列表与双语预览" />
-					<span>字幕工作台 · 查看全图 ↗</span>
+				<a class="story-media" href="/assets/bilingual.webp?v=__ASSET_VERSION__" aria-label="放大查看字幕工作台实机截图">
+					<img
+						src="/assets/bilingual.webp?v=__ASSET_VERSION__"
+						width="2400"
+						height="1506"
+						loading="lazy"
+						alt="灵录编辑器，字幕内容列表与双语预览"
+					/>
+					<span>字幕工作台</span>
 				</a>
 			</section>
 			<section class="story section-wrap" id="presenter">
@@ -311,8 +337,50 @@
 						loading="lazy"
 						alt="灵录编辑器，AI 助手的快捷任务与输入框"
 					/>
-					<span>AI 助手 · 查看全图 ↗</span>
+					<span>AI 助手</span>
 				</a>
+			</section>
+			<section class="story section-wrap" id="teleprompter">
+				<div class="story-copy">
+					<h2>照着稿子讲，<br />观众只看见演示。</h2>
+					<p>把讲稿放在屏幕上，开启语音跟读，按自己的节奏讲。提词器窗口不会出现在灵录的录屏里。</p>
+					<ul class="check-list">
+						<li>录制前写稿，开讲时切换到阅读模式</li>
+						<li>调字号和滚动速度，拖动两侧三角标记调整阅读线</li>
+						<li>按空格暂停，用方向键回到上一句</li>
+					</ul>
+				</div>
+				<a class="story-media" href="/assets/teleprompter.webp" aria-label="放大查看提词器">
+					<img
+						src="/assets/teleprompter.webp"
+						width="1200"
+						height="720"
+						loading="lazy"
+						alt="灵录提词器使用语音跟读，高亮当前讲稿并显示阅读线和播放控件"
+					/>
+					<span>提词器</span></a
+				>
+			</section>
+			<section class="story section-wrap" id="covers">
+				<div class="story-copy">
+					<h2>同一节课，<br />给每个平台做封面。</h2>
+					<p>选一帧画面做背景，调整标题和副标题。切换 YouTube、B 站、小红书或视频号的安全区，检查标题和人物的位置。</p>
+					<ul class="check-list">
+						<li>用手机缩略图预览，检查小屏上能否读清标题</li>
+						<li>选择大字、居中聚焦或人物分栏等模板</li>
+						<li>保留可编辑的片头，单独导出 PNG 封面</li>
+					</ul>
+				</div>
+				<a class="story-media" href="/assets/covers.webp" aria-label="放大查看多平台封面设计">
+					<img
+						src="/assets/covers.webp"
+						width="2400"
+						height="1506"
+						loading="lazy"
+						alt="灵录封面编辑器，展示动态壁纸制作课的标题、平台安全区选项、手机预览和模板"
+					/>
+					<span>多平台封面</span></a
+				>
 			</section>
 			<section class="section-wrap story" id="cli">
 				<div class="story-copy">
@@ -321,7 +389,7 @@
 					<p class="fine-print">在演示工程解压目录运行 macOS 安装版内置的 cap-cli。批量示例还需准备 Second.cap 和空目录 videos。</p>
 					<a class="text-link" href="/downloads/capwise-demo.zip?v=__ASSET_VERSION__">下载示例工程 ↓</a>　<a
 						class="text-link"
-						href="/downloads/lesson.srt"
+						href="/downloads/lesson.srt?v=__ASSET_VERSION__"
 						download
 						>查看双语 SRT ↓</a
 					>
@@ -545,12 +613,12 @@ cli=/Applications/Capwise.app/Contents/MacOS/cap-cli
 				controls
 				playsinline
 				preload="none"
-				poster="/assets/sample.webp"
+				poster="/assets/sample.webp?v=__ASSET_VERSION__"
 				src="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__"
-				aria-label="灵录导出样片，含双语画面字幕和背景音乐"
+				aria-label="灵录导出样片，含豆包男声讲解、双语字幕和配乐"
 			></video>
 			<a href="/downloads/capwise-demo.zip?v=__ASSET_VERSION__">下载可编辑演示工程 ↓</a>
-			<a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__">打开视频 ↗</a>
+			<a href="/downloads/capwise-demo.mp4?v=__ASSET_VERSION__" id="open-video">打开视频 ↗</a>
 		</dialog>
 		<dialog class="support-dialog" id="support-dialog" aria-labelledby="support-title">
 			<div class="dialog-heading">
@@ -567,11 +635,16 @@ cli=/Applications/Capwise.app/Contents/MacOS/cap-cli
 			</div>
 		</dialog>
 		<dialog class="image-dialog" id="image-dialog" aria-label="放大产品截图">
-			<button class="icon-button" type="button" data-close-dialog aria-label="关闭截图">
-				<svg aria-hidden="true"><use href="#i-close"></use></svg>
-			</button>
-			<div class="zoom-area"><img id="large-screenshot" src="/assets/bilingual.webp" alt="灵录产品截图放大查看" /></div>
-			<button id="zoom" type="button" aria-pressed="false">查看细节 ＋</button>
+			<div class="zoom-area"><img id="large-screenshot" src="/assets/bilingual.webp?v=__ASSET_VERSION__" alt="灵录产品截图放大查看" /></div>
+			<div class="lightbox-controls">
+				<button id="previous-image" type="button" aria-label="上一张">←</button>
+				<span id="image-name" aria-live="polite"></span>
+				<button id="zoom" type="button" aria-pressed="false">查看细节 ＋</button>
+				<button id="next-image" type="button" aria-label="下一张">→</button
+				><button class="icon-button" type="button" data-close-dialog aria-label="关闭截图">
+					<svg aria-hidden="true"><use href="#i-close"></use></svg>
+				</button>
+			</div>
 		</dialog>
 		<svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 			<defs>

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 工作台、真实截图与片尾动画。
- * [OUTPUT]: 定义工作台控件、实机图取景和滚动过渡。
+ * [OUTPUT]: 定义完整截图、灯箱、试剪对比与工作台控件。
  * [POS]: 最后一层视觉增强。停用动效时保留内容。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -37,67 +37,120 @@
 	max-height: none;
 	cursor: zoom-out;
 }
-#zoom {
-	height: 46px;
+.lightbox-controls,
+.compare,
+.compare a,
+.story-media span {
+	display: flex;
+	align-items: center;
+}
+.lightbox-controls {
+	justify-content: center;
+	gap: clamp(4px, 2vw, 28px);
 	font-size: 14px;
 }
+.lightbox-controls button {
+	min-width: 44px;
+	height: 48px;
+	font-size: 18px;
+}
+.lightbox-controls button[hidden] {
+	display: none;
+}
+#image-name {
+	font-size: 13px;
+	color: #c7c8d2;
+}
+#zoom {
+	font-size: 14px;
+}
+.lightbox-controls .icon-button {
+	position: static;
+	flex-shrink: 0;
+}
+.lightbox-controls button:hover {
+	color: #b6c4ff;
+}
+.compare {
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.compare a {
+	border: 1px solid #ffffff32;
+	border-radius: 30px;
+	padding: 11px 16px;
+	gap: 8px;
+	font-size: 14px;
+	background: #15151b;
+}
+.compare a:last-child {
+	background: #eef0ff;
+	color: #141425;
+}
+.compare a:hover {
+	border-color: #aaaaff;
+	box-shadow: 0 0 20px #6573ff33;
+}
+.compare svg {
+	width: 15px;
+	height: 15px;
+}
+.compare time {
+	font:
+		12px ui-monospace,
+		monospace;
+	opacity: 0.8;
+}
 .story-media {
-	--tone: #715aca;
-	position: relative;
-	isolation: isolate;
+	--tone: #7655c5;
 	display: block;
-	border-radius: 22px;
-	aspect-ratio: 1.32;
+	min-width: 0;
+	padding: clamp(8px, 1.2vw, 16px) clamp(8px, 1.2vw, 16px) 0;
+	border-radius: 20px;
 	background:
-		radial-gradient(ellipse at 55% 6%, var(--tone), transparent 90%), #14141a;
+		radial-gradient(ellipse 110% 90% at 30% -30%, var(--tone), transparent),
+		#17171e;
 	box-shadow:
 		inset 0 1px 0 #ffffff42,
-		inset 0 0 0 1px #ffffff16;
-	overflow: hidden;
+		inset 0 0 0 1px #ffffff19;
 	cursor: zoom-in;
 }
 .story-media img {
-	position: absolute;
-	width: 154%;
-	max-width: none;
-	top: 8%;
-	right: 6%;
-	border-radius: 12px;
-	box-shadow: 0 12px 40px #000a;
-	transform-origin: 93% 15%;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+	box-shadow: 0 8px 22px #08081065;
 }
 .story-media span {
-	position: absolute;
-	bottom: 6%;
-	left: 5%;
+	justify-content: space-between;
+	padding: 13px 3px;
 	font-size: 13px;
-	letter-spacing: 0.02em;
-	border-radius: 30px;
-	padding: 7px 16px;
-	border: 1px solid #fff3;
-	background: #0b0b0ed9;
-	backdrop-filter: blur(16px);
+	color: #d5d5e4;
 }
-#editing .story-media {
-	--tone: #6133a3;
+.story-media span::after {
+	content: "放大查看 ↗";
+	color: #b4bcdb;
 }
-#editing .story-media img {
-	width: 124%;
-	right: 4%;
+.story-media:hover span::after {
+	color: white;
 }
-#assistant .story-media {
-	--tone: #3152a4;
+#assistant .story-media,
+#visuals .story-media,
+#teleprompter .story-media {
+	--tone: #486bc1;
 }
-#visuals .story-media {
-	--tone: #c44028;
-}
-#visuals .story-media img {
-	width: 105%;
-	top: 10%;
-	right: 4%;
-}
-#visuals .story-media span {
-	bottom: 4%;
+@media (max-width: 500px) {
+	.compare a {
+		padding: 10px 11px;
+		font-size: 13px;
+		gap: 5px;
+	}
+	.lightbox-controls {
+		gap: 7px;
+	}
+	#image-name {
+		font-size: 12px;
+	}
 }
 .story-copy h2,
 .auto-copy h2 {
@@ -163,7 +216,7 @@ details[open] summary {
 		transition: transform 0.7s cubic-bezier(0.17, 0.75, 0.19, 1);
 	}
 	.story-media:hover img {
-		transform: scale(1.065);
+		transform: translateY(-3px);
 	}
 	.portraits:hover img:nth-child(2) {
 		transform: translateY(-3%) scale(1.04);
@@ -275,17 +328,6 @@ details[open] summary {
 		font-size: 13px;
 		padding: 8px 10px;
 	}
-}
-#visuals .story-media {
-	aspect-ratio: 1.52;
-	background:
-		radial-gradient(ellipse at top left, #9cafff, transparent 57%),
-		linear-gradient(150deg, #493898, #0d1238 78%);
-}
-#visuals .story-media img {
-	width: 92%;
-	right: 4%;
-	top: 6%;
 }
 .hero {
 	position: relative;
@@ -663,4 +705,23 @@ h1 br,
 	.letter-stage {
 		aspect-ratio: 2.6;
 	}
+}
+@media (max-width: 420px) {
+	.lightbox-controls {
+		gap: 2px;
+	}
+	#image-name {
+		display: none;
+	}
+	.compare {
+		gap: 6px;
+	}
+	.compare a {
+		padding-inline: 10px;
+	}
+}
+.story-media:focus-visible,
+.compare a:focus-visible,
+.lightbox-controls button:focus-visible {
+	outline-color: #afbaff;
 }

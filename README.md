@@ -2,7 +2,7 @@
 
 # 灵录 Capwise
 
-**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=edits-1213) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
+**中文** · [English](#english) · [官网](https://capwise.qiaomu.ai/) · [24 秒演示](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=voice-1213) · [配乐库](https://capwise.qiaomu.ai/music/) · [报告问题](https://github.com/joeseesun/capwise/issues) · [构建文档](apps/desktop-gpui/README.md) · [许可证](LICENSE)
 
 录教程时，灵录跟着鼠标点击放大操作区域。配置好模型与录后预设，停止录制就能自动听写、校对、隐藏字幕里的口水词并翻译成双语字幕。按文字剪掉说错的片段，再用 CLI 批量导出整套课程。基础录制、编辑与导出免费，无需注册。
 
@@ -19,12 +19,12 @@
 
 ![灵录编辑器，展示演示工程、双语字幕、配乐与多轨时间线](website/public/assets/multitrack.webp)
 
-本文截图取自 macOS 版灵录，其他系统的界面和可用功能有差异。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213)，可以直接试剪。
+本文截图取自 macOS 版灵录，其他系统的界面和可用功能有差异。[下载可编辑工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=voice-1213)，可以直接试剪。
 
 ## 录完之后，少折腾几步
 
 - **操作太细，看不清？** 自动缩放、光标效果与标注，把注意力带到重点。
-- **说了太多「嗯」「呃」？** 保留原声，只隐藏字幕里的口水词。也能检查建议，一次剪掉对应的声音和画面。
+- **说了太多「嗯、呃、啊」？** 保留原声，只隐藏字幕里的口水词。也能检查建议，一次剪掉对应的声音和画面。
 - **画面做好了，还得换工具？** 文字、贴纸、配乐、配音和片头封面继续在同一工程里加工。
 - **想一次导出多节课？** 用 [CLI](#命令行批量导出) 校验工程、提取双语 SRT、批量渲染 MP4。
 
@@ -70,12 +70,12 @@ AI 功能可选。在「设置 → AI 模型」中分别配置语音识别、内
 
 ## 跟着真实录屏试剪
 
-[下载「教程试剪」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=edits-1213)
+[下载「教程试剪」演示工程](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=voice-1213) · [看 24 秒导出视频](https://capwise.qiaomu.ai/downloads/capwise-demo.mp4?v=voice-1213)
 
-解压后在灵录里打开 `Studio.cap`。录屏演示如何调节动态壁纸。7 条中英字幕和字级时间由人工编写，音轨只有配乐。试剪无需调用模型。
+解压后在灵录里打开 `Studio.cap`。录屏演示如何调节动态壁纸。豆包「云舟」男声和背景音乐分轨保存。7 条双语字幕使用合成语音的字级时间，译文由人工编写。试剪无需调用模型。
 
 1. [看自动缩放](https://capwise.qiaomu.ai/?view=zoom#tour)。灵录根据演示操作轨迹生成 4 段缩放。选中片段就能调整时间和倍率。
-2. [对比清理前后](https://capwise.qiaomu.ai/?view=clean#tour)。打开「按文字剪辑视频」，检查 3 处口水词建议。全部应用后，时间线从 24 秒缩短到 21.53 秒。
+2. [对比清理前后](https://capwise.qiaomu.ai/?view=clean#tour)。打开「按文字剪辑视频」，检查 3 处口水词建议。全部应用后，时间线从 24 秒缩短到 21.17 秒。[播放剪后成片](https://capwise.qiaomu.ai/downloads/clean.mp4?v=voice-1213)。
 3. [看双语字幕](https://capwise.qiaomu.ai/?view=captions#tour)。调整原文和译文的样式，或[下载双语 SRT](https://capwise.qiaomu.ai/downloads/lesson.srt)。
 
 ## 命令行批量导出
@@ -119,6 +119,16 @@ mkdir videos
 ![画面面板中的颜色、边距与圆角](website/public/assets/framing.webp)
 
 素材集中管理，常用内容跨项目复用。文字支持标题、字幕条、标签、高亮等样式，以及独立入场、持续和退场动效。提词器支持写稿和读稿，录制时不用来回找稿子。
+
+![灵录提词器，语音跟读时高亮当前句](website/public/assets/teleprompter.webp)
+
+开启语音跟读，调整阅读线与字号。提词器窗口不会出现在灵录的录屏中。
+
+### 多平台封面
+
+![封面工作台里的平台安全区、手机缩略图与版式模板](website/public/assets/covers.webp)
+
+在封面工作台切换 YouTube、B 站、小红书和视频号安全区。检查手机预览，再导出独立 PNG 或把封面保留为片头。
 
 ## AI 助手如何工作
 
@@ -224,7 +234,7 @@ cargo build --bin cap-gpui
 - **macOS** · Choose the stable Apple Silicon release (macOS 13.3+) or the Intel preview. Open the DMG and drag Capwise to Applications. On Apple Silicon you can also use `brew install --cask joeseesun/tap/capwise`.
 - **Linux x64** · Open the preview .deb in your Debian or Ubuntu package installer.
 
-Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=edits-1213) without configuring an AI provider. The screenshots above show the macOS editor. The project contains a wallpaper tutorial, seven manually timed bilingual captions, four automatic zooms and a music track. Review and apply three filler-word cuts to shorten the timeline from 24 to 21.53 seconds.
+Preview features vary by platform. See the [release notes](https://github.com/joeseesun/capwise/releases) for individual builds. Try the [editable 24-second demo project](https://capwise.qiaomu.ai/downloads/capwise-demo.zip?v=voice-1213) without configuring an AI provider. The screenshots above show the macOS editor. The project contains a wallpaper tutorial, a synthetic Mandarin narration, seven bilingual captions, four automatic zooms and a separate music track. Review and apply three filler-word cuts to shorten the timeline from 24 to 21.17 seconds.
 
 Core recording and editing do not require a cloud account. Optional AI features use your own model providers or installed ACP agents. Configure speech recognition, text generation, and image generation separately in Settings → AI Models.
 
