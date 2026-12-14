@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 读取预渲染曲目和用户的搜索词。
- * [OUTPUT]: 筛选曲目，切换试听时暂停正在播放的音频。
+ * [OUTPUT]: 筛选曲目，同步试听进度，切歌暂停上一首。
  * [POS]: 配乐库和独立曲目页的浏览器交互。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -53,16 +53,40 @@ for (const audio of document.querySelectorAll(".track audio")) {
 	const row = audio.closest(".track");
 	const button = row?.querySelector(".preview");
 	const label = button?.querySelector(".preview-label");
-	const icon = button?.firstElementChild;
+
 	const title = row?.getAttribute("data-title") ?? "";
-	if (!(audio instanceof HTMLAudioElement) || !button || !label || !icon)
-		continue;
+	if (!(audio instanceof HTMLAudioElement) || !button || !label) continue;
 	button.removeAttribute("hidden");
 	audio.hidden = true;
+	const seek = document.createElement("input");
+	seek.type = "range";
+	seek.className = "seek";
+	seek.hidden = true;
+	seek.min = "0";
+	seek.value = "0";
+	seek.step = "0.05";
+	seek.setAttribute("aria-label", `试听进度 ${title}`);
+	button.after(seek);
+	audio.addEventListener("loadedmetadata", () => {
+		if (Number.isFinite(audio.duration)) seek.max = String(audio.duration);
+	});
+	audio.addEventListener("timeupdate", () => {
+		seek.value = String(audio.currentTime);
+	});
+	seek.addEventListener("input", () => {
+		audio.currentTime = Number(seek.value);
+	});
 
 	function show(state) {
 		label.textContent = state;
-		icon.textContent = state === "暂停" ? "Ⅱ" : "▶";
+		seek.hidden =
+			state !== "暂停" &&
+			!(
+				state === "试听" &&
+				playing === audio &&
+				audio.currentTime > 0 &&
+				!audio.ended
+			);
 		button.setAttribute("aria-label", `${state} ${title}`);
 		row?.classList.toggle("playing", state === "暂停");
 	}
@@ -70,13 +94,21 @@ for (const audio of document.querySelectorAll(".track audio")) {
 	audio.addEventListener("pause", () => {
 		if (!audio.error) show("试听");
 	});
-	audio.addEventListener("ended", () => show("试听"));
+	audio.addEventListener("ended", () => {
+		show("试听");
+		seek.hidden = true;
+	});
+	audio.addEventListener("error", () => show("重试"));
 	button.addEventListener("click", async () => {
 		if (!audio.paused) {
 			audio.pause();
 			return;
 		}
-		if (playing !== audio) playing?.pause();
+		if (playing && playing !== audio) {
+			playing.pause();
+			const lastSeek = playing.closest(".track")?.querySelector(".seek");
+			if (lastSeek) lastSeek.hidden = true;
+		}
 		playing = audio;
 		if (audio.error) audio.load();
 		show("载入中");
